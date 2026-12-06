@@ -20,11 +20,13 @@ function Window({ id, title, children }: { id: string; title: string; children: 
 }
 
 function Item({
+  alt,
   logo,
   title,
   sub,
   children,
 }: {
+  alt?: string
   logo?: Logo
   title: string
   sub?: string
@@ -33,7 +35,7 @@ function Item({
   return (
     <article className="t-item">
       <header className="t-item-head">
-        {logo && <img className="t-logo" src={logo.src} alt={logo.alt} width={44} height={44} loading="lazy" />}
+        {logo && <img className="t-logo" src={logo.src} alt={alt ?? logo.org} width={44} height={44} loading="lazy" />}
         <div>
           <h3>{title}</h3>
           {sub && <p className="t-sub">{sub}</p>}
@@ -139,7 +141,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
         </Window>
 
         <Window id="education" title={h.education}>
-          <Item logo={LOGO.kbtu} title={c.education.school} sub={join(c.education.degree, c.education.period)}>
+          <Item logo={LOGO.kbtu} alt={c.ui.logoAlt(LOGO.kbtu.org)} title={c.education.school} sub={join(c.education.degree, c.education.period)}>
             <List items={c.education.details} />
             <p>
               <strong>{h.activities}:</strong> {c.education.activities}
@@ -170,6 +172,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
             <Item
               key={e.role + e.org}
               logo={JOB_LOGOS[i]}
+              alt={c.ui.logoAlt(JOB_LOGOS[i].org)}
               title={e.role}
               sub={join(e.org, e.meta, e.period, e.duration)}
             >

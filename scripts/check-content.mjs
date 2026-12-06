@@ -1,12 +1,15 @@
-// Automated content checks (run with `npm run check:content`):
-//  - every language file has the same set of string fields filled in
+// Automated content checks (run with `npm run check:content`).
+// Field presence per language is already enforced by the TypeScript `Content`
+// type (tsc); this script adds what the type cannot express:
+//  - required lists are non-empty and have the same length in every language
 //  - no placeholder text (TODO, lorem, xxx) is left in the content
 //  - no Latin letters hidden inside Cyrillic words (common copy-paste bug)
 //  - every /img, /models, /sounds file referenced in src/ exists in public/
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = new URL('..', import.meta.url).pathname
+const root = fileURLToPath(new URL('..', import.meta.url))
 let failed = 0
 const fail = (msg) => {
   failed++
@@ -25,8 +28,8 @@ for (const l of langs) {
   const mixed = src.match(new RegExp(`[${cyr}]+[A-Za-z]+[${cyr}]*|[A-Za-z]+[${cyr}]+`, 'g'))
   if (mixed) fail(`${l}: Latin letters inside Cyrillic words: ${[...new Set(mixed)].join(', ')}`)
   else ok(`${l}: no mixed-script words`)
-  const empty = src.match(/:\s*''\s*,?\s*\n/g)?.length ?? 0
-  ok(`${l}: ${empty} intentionally empty string field(s)`)
+  const empty = src.match(/:\s*''/g)?.length ?? 0
+  ok(`${l}: ${empty} intentionally empty string field(s) (e.g. an honor without issuer)`)
 }
 
 // 2. same number of entries per list in every language
@@ -58,7 +61,7 @@ const walk = (dir) =>
 const refs = new Set()
 for (const file of walk(join(root, 'src'))) {
   if (!/\.(tsx?|css)$/.test(file)) continue
-  for (const m of readFileSync(file, 'utf8').matchAll(/['"(](\/(?:img|models|sounds)\/[\w./-]+)['")]/g)) refs.add(m[1])
+  for (const m of readFileSync(file, 'utf8').matchAll(/['"(](\/(?:img|models|sounds)\/[\w./-]+|\/crt-warp\.png)['")]/g)) refs.add(m[1])
 }
 for (const r of refs) {
   if (!existsSync(join(root, 'public', r))) fail(`missing asset ${r}`)

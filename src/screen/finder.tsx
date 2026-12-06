@@ -26,20 +26,23 @@ const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
 /* ------------------------------------------------------------------ */
 
 /** Organisation logos from LinkedIn, converted to 1-bit (public/img). */
+/** `org` is the organisation name; the alt text is built per language with ui.logoAlt(org). */
 export const LOGO = {
-  terricon: { src: '/img/logo-terricon.png', alt: 'Terricon Valley logo' },
-  impact: { src: '/img/logo-impact.png', alt: 'Impact Admissions logo' },
-  enactus: { src: '/img/logo-enactus.png', alt: 'Enactus Kazakhstan logo' },
-  kbtu: { src: '/img/logo-kbtu.png', alt: 'Kazakh-British Technical University logo' },
+  terricon: { src: '/img/logo-terricon.png', org: 'Terricon Valley' },
+  impact: { src: '/img/logo-impact.png', org: 'Impact Admissions' },
+  enactus: { src: '/img/logo-enactus.png', org: 'Enactus Kazakhstan' },
+  kbtu: { src: '/img/logo-kbtu.png', org: 'KBTU' },
 }
 export type Logo = (typeof LOGO)[keyof typeof LOGO]
 export const JOB_LOGOS = [LOGO.terricon, LOGO.impact, LOGO.enactus, LOGO.enactus]
 
 /** Title block of a document, with an optional logo on the left. */
-function DocHead({ logo, title, lines }: { logo?: Logo; title: string; lines: string[] }) {
+function DocHead({ c, logo, title, lines }: { c: Content; logo?: Logo; title: string; lines: string[] }) {
   return (
     <div className="doc-head">
-      {logo && <img className="doc-logo" src={logo.src} alt={logo.alt} width={48} height={48} draggable={false} />}
+      {logo && (
+        <img className="doc-logo" src={logo.src} alt={c.ui.logoAlt(logo.org)} width={48} height={48} draggable={false} />
+      )}
       <div>
         <h1>{title}</h1>
         {lines.filter(Boolean).map((l) => (
@@ -74,7 +77,7 @@ function Chips({ items }: { items: string[] }) {
 
 const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ')
 
-function Record({ title, sub, children }: { title: string; sub: string; children?: ReactNode }) {
+function RecordItem({ title, sub, children }: { title: string; sub: string; children?: ReactNode }) {
   return (
     <article className="record">
       <h2>{title}</h2>
@@ -92,7 +95,7 @@ function JobDoc({ c, e, logo }: { c: Content; e: Entry; logo?: Logo }) {
   const h = c.ui.headings
   return (
     <div className="doc">
-      <DocHead logo={logo} title={e.role} lines={[join(e.org, e.meta), join(e.period, e.duration)]} />
+      <DocHead c={c} logo={logo} title={e.role} lines={[join(e.org, e.meta), join(e.period, e.duration)]} />
       <hr />
       <p className="lead">{e.summary}</p>
       <h2>{h.whatIDid}</h2>
@@ -117,7 +120,7 @@ function ProjectDoc({ c, p, logo }: { c: Content; p: Project; logo?: Logo }) {
   const h = c.ui.headings
   return (
     <div className="doc">
-      <DocHead logo={logo} title={p.name} lines={[p.role ?? '', p.period]} />
+      <DocHead c={c} logo={logo} title={p.name} lines={[p.role ?? '', p.period]} />
       <hr />
       <p className="lead">{p.summary}</p>
       <h2>{h.details}</h2>
@@ -131,6 +134,9 @@ function ProjectDoc({ c, p, logo }: { c: Content; p: Project; logo?: Logo }) {
 /* ------------------------------------------------------------------ */
 /* The disk                                                            */
 /* ------------------------------------------------------------------ */
+
+/** Top-level items; keys 1–6 open them (same ids in every language). */
+export const SHORTCUTS = ['about', 'work', 'projects', 'education', 'skills', 'contact']
 
 const cache = new Map<Content, Record<string, FsNode>>()
 
@@ -158,8 +164,8 @@ export function makeFS(c: Content): Record<string, FsNode> {
       kind: 'folder',
       name: f.portfolio,
       icon: 'disk',
-      info: [ui.items(6), c.person.location, ''],
-      children: ['about', 'work', 'projects', 'education', 'skills', 'contact'],
+      info: [ui.items(SHORTCUTS.length), c.person.location, ''],
+      children: SHORTCUTS,
     },
 
     about: {
@@ -214,7 +220,7 @@ export function makeFS(c: Content): Record<string, FsNode> {
       kind: 'folder',
       name: f.work,
       icon: 'folder',
-      info: [ui.items(jobs.length), ui.folderInfo.work, 'Full-Stack'],
+      info: [ui.items(jobs.length), ui.folderInfo.work, ui.folderInfo.workRole],
       children: jobs.map(([id]) => id),
     },
     ...Object.fromEntries(
@@ -256,7 +262,7 @@ export function makeFS(c: Content): Record<string, FsNode> {
       icon: 'doc',
       body: () => (
         <div className="doc">
-          <DocHead logo={LOGO.kbtu} title={c.education.school} lines={[c.education.degree, c.education.period]} />
+          <DocHead c={c} logo={LOGO.kbtu} title={c.education.school} lines={[c.education.degree, c.education.period]} />
           <hr />
           <Bullets items={c.education.details} />
           <h2>{h.activities}</h2>
@@ -271,7 +277,7 @@ export function makeFS(c: Content): Record<string, FsNode> {
       body: () =>
         c.highSchool && (
           <div className="doc">
-            <DocHead title={c.highSchool.name} lines={[c.highSchool.period]} />
+            <DocHead c={c} title={c.highSchool.name} lines={[c.highSchool.period]} />
             <hr />
             <p>{c.highSchool.text}</p>
           </div>
@@ -286,9 +292,9 @@ export function makeFS(c: Content): Record<string, FsNode> {
           <h1>{h.subjects}</h1>
           <hr />
           {c.subjects.map((s) => (
-            <Record key={s.name} title={s.name} sub="">
+            <RecordItem key={s.name} title={s.name} sub="">
               <p>{s.text}</p>
-            </Record>
+            </RecordItem>
           ))}
         </div>
       ),
@@ -302,10 +308,10 @@ export function makeFS(c: Content): Record<string, FsNode> {
           <h1>{h.certificates}</h1>
           <hr />
           {c.certificates.map((x) => (
-            <Record key={x.name} title={x.name} sub={join(x.by, `${ui.labels.issued} ${x.date}`)}>
+            <RecordItem key={x.name} title={x.name} sub={join(x.by, `${ui.labels.issued} ${x.date}`)}>
               <p>{x.text}</p>
               {x.skills.length > 0 && <Chips items={x.skills} />}
-            </Record>
+            </RecordItem>
           ))}
         </div>
       ),
@@ -319,9 +325,9 @@ export function makeFS(c: Content): Record<string, FsNode> {
           <h1>{h.honors}</h1>
           <hr />
           {c.honors.map((x) => (
-            <Record key={x.name} title={x.name} sub={join(x.by, x.date)}>
+            <RecordItem key={x.name} title={x.name} sub={join(x.by, x.date)}>
               <p>{x.text}</p>
-            </Record>
+            </RecordItem>
           ))}
         </div>
       ),
@@ -335,9 +341,9 @@ export function makeFS(c: Content): Record<string, FsNode> {
           <h1>{h.volunteering}</h1>
           <hr />
           {c.volunteering.map((v) => (
-            <Record key={v.org} title={`${v.role}, ${v.org}`} sub={join(v.period, v.duration)}>
+            <RecordItem key={v.org} title={`${v.role}, ${v.org}`} sub={join(v.period, v.duration)}>
               <p>{v.text}</p>
-            </Record>
+            </RecordItem>
           ))}
           <p className="doc-sub">{ui.enactusRolesNote}</p>
         </div>
@@ -424,5 +430,3 @@ export function makeFS(c: Content): Record<string, FsNode> {
   return fs
 }
 
-/** Keyboard shortcuts 1–6 open these (same ids in every language). */
-export const SHORTCUTS = ['about', 'work', 'projects', 'education', 'skills', 'contact']

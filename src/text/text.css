@@ -20,10 +20,9 @@
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-html:has(.t-site),
-html:has(.t-site) body,
-html:has(.t-site) #root {
-  overflow: auto;
+html[data-view='text'],
+html[data-view='text'] body,
+html[data-view='text'] #root {
   height: auto;
   background: #fff;
 }

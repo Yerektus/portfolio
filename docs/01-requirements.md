@@ -55,7 +55,7 @@
 | Id | Category | Requirement |
 |---|---|---|
 | NFR-01 | Responsiveness | The text version works from 320 px to desktop widths without horizontal scrolling. |
-| NFR-02 | Usability | Every section is reachable in at most 2 clicks/taps from the home view; the 3D view shows hover feedback (outline) on the computer. |
+| NFR-02 | Usability | In the text version every section is reachable with one click/tap from the navigation; the 3D view is an optional exploratory view with hover feedback (outline) on the computer and keyboard access. |
 | NFR-03 | Accessibility | Semantic HTML (header/nav/main/section/footer, headings), `lang` set per language, alt text on images, keyboard access with visible focus, skip link, `prefers-reduced-motion` respected. |
 | NFR-04 | Privacy | No phone number, home address, grades, documents, analytics or tracking; only language and sound preferences are stored (localStorage). |
 | NFR-05 | Security | HTTPS only; no secrets in the repository; external links use `rel="noreferrer"`; security headers in `.htaccess`; no user input is processed. |
@@ -105,7 +105,7 @@
 | B-07 | High school, completed subjects, hobbies, future plans | FR-03, FR-04, FR-05, FR-07 | Must | 2 | Waiting for owner input |
 | B-08 | Lazy-load three.js; .htaccess (HTTPS, MIME, headers) | NFR-05, NFR-06 | Should | 2 | Done |
 | B-09 | Automated checks (`npm run check`) | NFR-07 | Should | 2 | Done |
-| B-10 | Agentic code review and fixes | T7 | Must | 2 | In progress |
+| B-10 | Agentic code review and fixes | T7 | Must | 2 | Done (see docs/05) |
 | B-11 | Deploy to InfinityFree, test the public URL | T8 | Must | 3 | To do |
 | B-12 | Manual test with another person | T6 | Must | 3 | To do |
 | B-13 | Sounds, CRT boot/shutdown animations, opening camera move | US-06, FR-11 | Could | 1 | Done |

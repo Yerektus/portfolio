@@ -24,6 +24,8 @@ type PlayOptions = {
   delay?: number
 }
 
+import { safeGet, safeSet } from '../storage'
+
 const STORAGE_KEY = 'portfolio:sound'
 
 class SoundBank {
@@ -32,10 +34,16 @@ class SoundBank {
   private buffers = new Map<SoundName, AudioBuffer>()
   private channels = new Map<string, { src: AudioBufferSourceNode; gain: GainNode }>()
   private listeners = new Set<(muted: boolean) => void>()
-  muted = typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) === 'off'
+  muted = typeof window !== 'undefined' && safeGet(STORAGE_KEY) === 'off'
+  private started = false
 
-  constructor() {
-    if (typeof window === 'undefined') return
+  /**
+   * Loads the sounds and waits for the first user gesture. Called by the 3D
+   * view only, so the text version never downloads audio.
+   */
+  init() {
+    if (this.started || typeof window === 'undefined') return
+    this.started = true
     this.preload()
     const unlock = () => {
       this.ensureContext()
@@ -111,7 +119,7 @@ class SoundBank {
 
   setMuted(muted: boolean) {
     this.muted = muted
-    localStorage.setItem(STORAGE_KEY, muted ? 'off' : 'on')
+    safeSet(STORAGE_KEY, muted ? 'off' : 'on')
     if (this.ctx && this.master) this.master.gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, 0.02)
     this.listeners.forEach((l) => l(muted))
   }

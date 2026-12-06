@@ -144,7 +144,7 @@ type Props = {
 }
 
 export function Computer({ focused, onFocus, portal }: Props) {
-  const { scene } = useGLTF(MODEL_URL)
+  const { scene } = useGLTF(MODEL_URL, false, false)
   const gl = useThree((s) => s.gl)
   const get = useThree((s) => s.get)
   const size = useThree((s) => s.size)
@@ -261,6 +261,7 @@ export function Computer({ focused, onFocus, portal }: Props) {
     document.body.style.cursor = hovered ? 'pointer' : ''
     if (hovered) sound.play('hover', { volume: 0.5, detune: 0.04 })
   }, [hovered])
+  useEffect(() => () => void (document.body.style.cursor = ''), [])
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()
@@ -294,4 +295,4 @@ export function Computer({ focused, onFocus, portal }: Props) {
   )
 }
 
-useGLTF.preload(MODEL_URL)
+useGLTF.preload(MODEL_URL, false, false)

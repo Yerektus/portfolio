@@ -161,6 +161,10 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
   }, [])
 
   const showDesktop = useCallback(() => {
+    // move keyboard focus into the Finder once it is on screen
+    window.setTimeout(() => {
+      rootRef.current?.querySelector<HTMLElement>('[data-win="hd"] .icon')?.focus({ preventScroll: true })
+    }, 50)
     setPhase('desktop')
     zTop.current = 2
     setWins([
@@ -326,7 +330,8 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
     onClick: (e: ReactMouseEvent) => {
       e.stopPropagation()
       setSelected(key)
-      if (coarsePointer) open(nodeId)
+      // touch, or Enter/Space on a focused icon (detail === 0): open right away
+      if (coarsePointer || e.detail === 0) open(nodeId)
     },
     onDoubleClick: (e: ReactMouseEvent) => {
       e.stopPropagation()
@@ -386,7 +391,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
               <div className="welcome">
                 <MenuGlyph />
                 <div className="welcome-text">{c.ui.welcome}</div>
-                <div className="progress" aria-label="Starting up">
+                <div className="progress" role="progressbar" aria-label={c.ui.startingUp}>
                   <span />
                 </div>
               </div>
@@ -413,6 +418,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
                     node={node}
                     active={w.id === topId}
                     onClose={w.id === FINDER ? undefined : () => close(w.id)}
+                    closeLabel={c.ui.close(node.name)}
                   >
                     {node.kind === 'folder' ? (
                       <div className="grid">
@@ -476,10 +482,11 @@ type WindowProps = {
   active: boolean
   /** Omitted for windows that can't be closed (the Finder). */
   onClose?: () => void
+  closeLabel: string
   children: ReactNode
 }
 
-function Window({ win, node, active, onClose, children }: WindowProps) {
+function Window({ win, node, active, onClose, closeLabel, children }: WindowProps) {
   return (
     <section
       data-win={win.id}
@@ -492,7 +499,7 @@ function Window({ win, node, active, onClose, children }: WindowProps) {
         {active && onClose && (
           <button
             className="win-box win-close"
-            aria-label={`Close ${node.name}`}
+            aria-label={closeLabel}
             onClick={(e) => {
               e.stopPropagation()
               onClose()

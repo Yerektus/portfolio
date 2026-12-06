@@ -30,6 +30,7 @@ export type Content = {
   /** Interface strings (buttons, labels, headings). */
   ui: {
     back: string
+    sound: string
     soundOn: string
     soundOff: string
     loading: string
@@ -39,6 +40,10 @@ export type Content = {
     skipToContent: string
     sections: string
     welcome: string
+    startingUp: string
+    close: (name: string) => string
+    openComputer: string
+    logoAlt: (org: string) => string
     items: (n: number) => string
     present: string
     doubleClickHint: string
@@ -87,7 +92,7 @@ export type Content = {
       volunteering: string
       plans: string
     }
-    folderInfo: { work: string; projects: string; education: string }
+    folderInfo: { work: string; workRole: string; projects: string; education: string }
     enactusRolesNote: string
     contactIntro: string
     credits: string

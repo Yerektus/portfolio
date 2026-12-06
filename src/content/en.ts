@@ -11,6 +11,7 @@ export const en: Content = {
 
   ui: {
     back: 'Back',
+    sound: 'Sound',
     soundOn: 'Sound on',
     soundOff: 'Sound off',
     loading: 'Loading',
@@ -20,9 +21,13 @@ export const en: Content = {
     skipToContent: 'Skip to content',
     sections: 'Sections',
     welcome: 'Welcome to my portfolio',
+    startingUp: 'Starting up',
+    close: (name) => `Close ${name}`,
+    openComputer: 'Open the computer',
+    logoAlt: (org) => `${org} logo`,
     items: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
     present: 'Present',
-    doubleClickHint: 'Double-click a folder to see my work.',
+    doubleClickHint: 'Double-click a folder to see my work. Keys 1–6 open the main items; Enter opens the selected icon.',
     headings: {
       now: 'Now',
       story: 'My story',
@@ -68,7 +73,7 @@ export const en: Content = {
       volunteering: 'Volunteering',
       plans: 'Plans',
     },
-    folderInfo: { work: 'Oct 2024 — now', projects: '2022 — 2026', education: 'Computer Science' },
+    folderInfo: { work: 'Oct 2024 — now', workRole: 'Full-Stack', projects: '2022 — 2026', education: 'Computer Science' },
     enactusRolesNote: 'My Enactus roles are in the Work folder.',
     contactIntro:
       'I’m open to full-stack roles and interesting products: in Almaty, hybrid or remote. Write to me on LinkedIn or take a look at my code on GitHub.',
@@ -299,6 +304,6 @@ export const en: Content = {
   privacy: [
     'This site shows only what I chose to publish: my name, city, education, experience and public professional links. There is no phone number, home address, grades or documents.',
     'The site has no forms, accounts, analytics or tracking. Your browser only remembers your language and sound choice (localStorage) so the site opens the same way next time.',
-    'The hosting provider may keep standard server logs. Logos belong to their organizations and are shown only to illustrate my own experience.',
+    'The hosting provider may keep standard server logs and set a technical cookie to protect the site from bots. Logos belong to their organizations and are shown only to illustrate my own experience.',
   ],
 }

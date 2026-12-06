@@ -1,0 +1,18 @@
+Software Engineering - TSIS #01 - Yerentalov Yerdos
+
+Public HTTPS URL:   https://<subdomain>/
+Repository:         https://github.com/Yerektus/portfolio
+Final commit:       <commit id>   (tag v1.0)
+Vibe-coding tool:   Claude Code (Anthropic), model Claude Opus 5.5
+Test credentials:   none — the site has no login
+
+Languages: Kazakh, Russian, English (?lang=kk|ru|en, switcher on every view)
+Views:     3D (desktop default) and text version (?view=text, default on phones)
+
+Known limitations:
+- The 3D view needs WebGL and is meant for desktop; phones get the text version.
+- Classic-style scrollbars are shown only in Chromium/Safari; Firefox uses default scrollbars.
+- Text selection near the curved screen edges in the 3D view is not remapped.
+- The CRT shape is computed for the zoomed-in camera on a wide screen; on narrow
+  windows the bezel may cover 1–2 px of the picture.
+- InfinityFree: 10 MB per-file limit, slower first request, host's browser check.

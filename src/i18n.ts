@@ -6,6 +6,7 @@ import type { Content } from './content/types'
 import { en } from './content/en'
 import { ru } from './content/ru'
 import { kk } from './content/kk'
+import { safeGet, safeSet } from './storage'
 
 export type Lang = 'kk' | 'ru' | 'en'
 
@@ -24,7 +25,7 @@ function detect(): Lang {
   if (typeof window === 'undefined') return 'en'
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
   if (isLang(fromUrl)) return fromUrl
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const saved = safeGet(STORAGE_KEY)
   if (isLang(saved)) return saved
   const nav = navigator.language.toLowerCase()
   if (nav.startsWith('kk')) return 'kk'
@@ -38,7 +39,7 @@ const listeners = new Set<() => void>()
 export function setLang(lang: Lang) {
   if (lang === current) return
   current = lang
-  localStorage.setItem(STORAGE_KEY, lang)
+  safeSet(STORAGE_KEY, lang)
   // keep the URL shareable without adding history entries
   const url = new URL(window.location.href)
   url.searchParams.set('lang', lang)

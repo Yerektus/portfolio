@@ -22,12 +22,23 @@ ErrorDocument 404 /index.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # 'unsafe-inline' styles: React sets style attributes; blob:/data: are used by
+  # the glTF loader for embedded textures and by the inline SVG backgrounds.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+  # No HSTS on purpose: the free SSL certificate is renewed manually; if it ever
+  # lapsed, HSTS would lock visitors out of the site.
 </IfModule>
+
+# Never serve macOS metadata or dotfiles
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
 
 # Cache hashed build assets and media for a long time
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType model/gltf-binary "access plus 1 month"
   ExpiresByType audio/mpeg "access plus 1 month"

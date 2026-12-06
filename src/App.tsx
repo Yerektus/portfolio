@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { sound } from './audio/sound'
 import { useContent, useLang } from './i18n'
 import { LangSwitch } from './LangSwitch'
@@ -12,17 +12,40 @@ type View = '3d' | 'text'
 function hasWebGL() {
   try {
     const canvas = document.createElement('canvas')
-    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext() // free the probe context
+    return !!gl
   } catch {
     return false
   }
 }
 
-/** ?view= in the URL wins; otherwise phones and browsers without WebGL get the text version. */
+/** Phones and tablets by device, not by window width (landscape phones are > 768 px wide). */
+function isHandheld() {
+  const touchOnly = window.matchMedia('(pointer: coarse) and (hover: none)').matches
+  return touchOnly || Math.min(window.screen.width, window.screen.height) < 768
+}
+
+/** ?view= in the URL wins; otherwise phones, small windows and browsers without WebGL get the text version. */
 function initialView(): View {
   const v = new URLSearchParams(window.location.search).get('view')
   if (v === '3d' || v === 'text') return v
-  return window.innerWidth < 768 || !hasWebGL() ? 'text' : '3d'
+  return isHandheld() || window.innerWidth < 768 || !hasWebGL() ? 'text' : '3d'
+}
+
+/** If anything in the 3D chunk fails (chunk 404, WebGL error, model error), fall back to the text version. */
+class FallbackToText extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(error: unknown) {
+    console.error('3D view failed, showing the text version instead:', error)
+    this.props.onError()
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
 }
 
 export default function App() {
@@ -36,6 +59,11 @@ export default function App() {
     url.searchParams.set('view', v)
     window.history.replaceState(null, '', url)
   }, [])
+
+  // global styles differ per view (the 3D view locks page scrolling)
+  useEffect(() => {
+    document.documentElement.dataset.view = view
+  }, [view])
 
   // page language, title and description follow the selected language
   useEffect(() => {
@@ -59,6 +87,7 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
   const c = useContent()
   const [focused, setFocused] = useState(false)
   const focus = useCallback(() => setFocused(true), [])
+  const openerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -72,18 +101,30 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
   const wasFocused = useRef(false)
   useEffect(() => {
     if (focused && !wasFocused.current) sound.play('crtOn', { volume: 0.7, channel: 'crt' })
-    if (!focused && wasFocused.current) sound.play('crtOff', { volume: 0.7, channel: 'crt' })
+    if (!focused && wasFocused.current) {
+      sound.play('crtOff', { volume: 0.7, channel: 'crt' })
+      // keyboard users get their focus back where they started
+      if (document.activeElement === document.body || !document.activeElement) openerRef.current?.focus()
+    }
     wasFocused.current = focused
   }, [focused])
 
   return (
     <>
-      <Suspense fallback={<div className="loader" role="status">{c.ui.loading}…</div>}>
-        <Stage3D focused={focused} onFocus={focus} onMiss={() => setFocused(false)} />
-      </Suspense>
+      <FallbackToText onError={onShowText}>
+        <Suspense fallback={<div className="loader">{c.ui.loading}…</div>}>
+          <Stage3D focused={focused} onFocus={focus} onMiss={() => setFocused(false)} onFail={onShowText} />
+        </Suspense>
+      </FallbackToText>
 
       <div className={`overlay ${focused ? 'is-focused' : ''}`}>
         <h1 className="sr-only">{c.meta.title}</h1>
+        {!focused && (
+          // keyboard access to the 3D computer; visible only when focused (like a skip link)
+          <button ref={openerRef} className="open-computer" onClick={focus}>
+            {c.ui.openComputer}
+          </button>
+        )}
         <div className="top-controls">
           <LangSwitch />
           <button className="pill" onClick={onShowText}>
@@ -121,7 +162,7 @@ function SoundToggle() {
     <button
       className="sound-toggle"
       onClick={() => sound.setMuted(!muted)}
-      aria-label={muted ? c.ui.soundOff : c.ui.soundOn}
+      aria-label={c.ui.sound}
       aria-pressed={!muted}
       title={muted ? c.ui.soundOff : c.ui.soundOn}
     >

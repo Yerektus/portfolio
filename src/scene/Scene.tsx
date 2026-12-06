@@ -3,6 +3,7 @@ import { useThree } from '@react-three/fiber'
 import { CameraControls, CameraControlsImpl, ContactShadows, Environment, Lightformer, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { Computer, SCREEN, SCREEN_VIEW } from './Computer'
+import { useReducedMotion } from '../useReducedMotion'
 
 export const CAMERA_FOV = 35
 const ACTION = CameraControlsImpl.ACTION
@@ -61,13 +62,15 @@ export function Scene({ focused, onFocus, portal }: Props) {
   )
 }
 
+// Models are plain glTF (no Draco/meshopt), so the decoders are disabled
+// (false, false): no WASM and no decoder download from a CDN.
 // "Metal Office Desk" by Ulan Cabanilla, Poly Haven (CC0). 2 m wide; its top
 // is at y = 0.7875, so it is lowered to put the top at y = 0 under the computer.
 const DESK_URL = '/models/desk.glb'
 const DESK_TOP = 0.7875
 
 function Desk() {
-  const { scene } = useGLTF(DESK_URL)
+  const { scene } = useGLTF(DESK_URL, false, false)
   useEffect(() => {
     scene.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) {
@@ -93,11 +96,12 @@ function Desk() {
     </group>
   )
 }
-useGLTF.preload(DESK_URL)
+useGLTF.preload(DESK_URL, false, false)
 
 function CameraRig({ focused }: { focused: boolean }) {
   const controls = useRef<CameraControls>(null)
   const size = useThree((s) => s.size)
+  const still = useReducedMotion()
   const [intro, setIntro] = useState(!reducedMotion)
 
   // Opening shot (runs once, before the focus effect below).
@@ -130,10 +134,10 @@ function CameraRig({ focused }: { focused: boolean }) {
         (SCREEN_VIEW.width * pad) / 2 / Math.tan(hFov / 2),
       )
       const t = SCREEN.center
-      c.setLookAt(t.x, t.y, t.z + dist, t.x, t.y, t.z, true)
+      c.setLookAt(t.x, t.y, t.z + dist, t.x, t.y, t.z, !still)
     } else if (!intro) {
       const { position: p, target: t } = OVERVIEW
-      c.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, true)
+      c.setLookAt(p.x, p.y, p.z, t.x, t.y, t.z, !still)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused, size.width, size.height])

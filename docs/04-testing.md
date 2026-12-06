@@ -10,8 +10,8 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 | AC-02 | FR-10, NFR-01, US-01 | T-08 | Pass | pending |
 | AC-03 | FR-02, US-02 | T-04, T-05 | Pass | pending |
 | AC-04 | FR-02, US-02 | T-06 | Pass | pending |
-| AC-05 | FR-03, FR-04, US-03 | T-07 | Partly — high school and subjects not filled yet | pending |
-| AC-06 | FR-03, FR-04, US-03 | T-07 | Partly — same | pending |
+| AC-05 | FR-03, FR-04, US-03 | T-07 | Pass | pending |
+| AC-06 | FR-03, FR-04, US-03 | T-07 | Pass | pending |
 | AC-07 | NFR-03, US-04 | T-10 | Pass after fix D-01 | pending |
 | AC-08 | NFR-03, US-04 | T-11 | Pass | pending |
 | AC-09 | FR-08, US-05 | T-12 | Pass | pending |
@@ -30,7 +30,7 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 | T-04 | Language switching (3D) | Open `/?lang=kk&view=3d`, zoom in, press РУС in the screen's menu bar | Kazakh UI with correct ә ғ қ ң ө ұ ү і; after РУС the open windows re-render in Russian; URL `?lang=ru` | Pass |
 | T-05 | Language switching (text) | In the text version press ҚАЗ / РУС / ENG | All nav labels, headings, content, `<html lang>`, title and meta description change | Pass |
 | T-06 | Language persistence | Choose РУС, reload `/` without parameters | Site opens in Russian (localStorage) | Pass |
-| T-07 | Content completeness | `npm run check:content`; open Education in both views | All lists filled in all three languages | **Fail** — subjects, interests, plans, high school still empty (B-07, waiting for owner) |
+| T-07 | Content completeness | `npm run check:content`; open Education in both views | All lists filled in all three languages | **Fail → fixed**: subjects, interests, plans and high school were empty until the owner supplied them (B-07); now all checks pass (7 subjects, 2 interests, 3 plans, high school in kk/ru/en) |
 | T-08 | Responsive layout | Load `/?lang=kk` in a 386 px wide frame | Text version chosen automatically, no horizontal scroll, no 3D / 2D switch, no three.js/model requests | Pass (0 requests to Stage3D/.glb; `scrollWidth = innerWidth`) |
 | T-09 | Links | Check every in-page anchor and asset reference | All 7 nav anchors have targets; all 15 referenced assets exist (`check-content`) | Pass |
 | T-10 | Accessibility — keyboard | In the text version press Tab, then Enter | "Skip to content" appears and focus moves to `#content` | **Fail → fixed** (D-01): link text was invisible; pass after fix |
@@ -40,7 +40,7 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 | T-14 | Sound control | Toggle sound off, reload | Sounds silent, button shows "off", choice remembered | Pass |
 | T-15 | Error handling / graceful failure | `?view=3d` without WebGL; unknown path; missing sound file | No WebGL → text version; unknown path → `.htaccess` ErrorDocument → site; missing sound is ignored (try/catch in sound bank) | WebGL fallback by code review; 404 fallback pending on host |
 | T-16 | Browser compatibility | Open in Chrome, Safari, Firefox | Works in all three; in Firefox the classic scrollbar style falls back to the default scrollbar | Chrome: pass; Safari/Firefox: pending |
-| T-17 | Automated build checks | `npm run check` | Typecheck, content checks and build pass | Typecheck/build pass; content check fails only on B-07 items |
+| T-17 | Automated build checks | `npm run check` | Typecheck, content checks and build pass | Pass (after B-07 content was added) |
 | T-19 | Accessibility — keyboard (3D) | Desktop, 3D view: press Tab, then the arrow keys / Space | Focus reaches the language buttons, sound and the 3D / 2D switch; choosing 2D opens the text version with full keyboard access | Pass (the separate "Open the computer" button was removed at the owner's request, see R-05) |
 | T-20 | Security headers / CSP | `npm run preview` (sends the production CSP), open the 3D and text versions, read the console | No CSP violations; models, textures, sounds, warp map load | **Fail → fixed** (D-07): WebAssembly decoder blocked by CSP; pass after disabling unused decoders |
 | T-21 | Performance (phones) | Text version: list network resources | 0 requests for three.js chunk, .glb models or .mp3 sounds | Pass (after R-08 fix) |

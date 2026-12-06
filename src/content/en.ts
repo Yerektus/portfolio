@@ -108,8 +108,15 @@ export const en: Content = {
     'Head of Development at Enactus Kazakhstan.',
     'Open to full-stack roles in Almaty, hybrid or remote.',
   ],
-  interests: [],
-  plans: [],
+  interests: [
+    'Reading books.',
+    'Drawing.',
+  ],
+  plans: [
+    "Finish my bachelor's degree in Computer Science at KBTU (2028).",
+    "Complete a master's degree.",
+    'Complete a doctoral degree (PhD).',
+  ],
 
   experience: [
     {
@@ -233,8 +240,41 @@ export const en: Content = {
       'Volunteer at Zhyly Zhurek KBTU.',
     ],
   },
-  highSchool: null,
-  subjects: [],
+  highSchool: {
+    name: 'Lyceum No. 20, Taldykorgan',
+    period: '2013 — 2024',
+    text: 'My school years in Taldykorgan, before entering KBTU.',
+  },
+  subjects: [
+    {
+      name: 'Programming Principles 1 (PP1)',
+      text: 'Introductory programming course: variables, conditions, loops, functions and basic data structures.',
+    },
+    {
+      name: 'Programming Principles 2 (PP2)',
+      text: 'Second programming course: larger programs, modules and libraries.',
+    },
+    {
+      name: 'Calculus',
+      text: 'Limits, derivatives and integrals of functions of one variable.',
+    },
+    {
+      name: 'Statistics',
+      text: 'Descriptive statistics, probability distributions, estimation and hypothesis testing.',
+    },
+    {
+      name: 'Algorithms and Data Structures (ADS)',
+      text: 'Sorting and searching, lists, stacks, queues, trees, hash tables and graphs; complexity of algorithms.',
+    },
+    {
+      name: 'Object-Oriented Programming (OOP)',
+      text: 'Classes and objects, encapsulation, inheritance, polymorphism and interfaces.',
+    },
+    {
+      name: 'Accelerator',
+      text: 'Startup course: turning an idea into a product, from the problem and customers to the pitch.',
+    },
+  ],
 
   certificates: [
     {

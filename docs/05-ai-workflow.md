@@ -66,5 +66,5 @@ The sub-agent returned 20 findings (R-01 … R-20). I checked every important on
 
 | Id | Finding | Status |
 |---|---|---|
-| R-01 | High school, completed subjects, hobbies, plans missing | Waiting for my real data (B-07) |
+| R-01 | High school, completed subjects, hobbies, plans missing | Resolved: I supplied the data (Lyceum No. 20 Taldykorgan, 7 subjects, reading and drawing, master's and doctorate); the AI translated it and wrote general course descriptions, which I checked |
 | R-10 | CC BY 4.0 credit for the Apple II model not shown in the 3D view | Credit is in the text-version footer and THIRD_PARTY_NOTICES.md; decision pending on adding it to the 3D view |

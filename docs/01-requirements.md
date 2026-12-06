@@ -102,7 +102,7 @@
 | B-04 | Three languages with a shared content type and switcher on every view | FR-02, US-02 | Must | 2 | Done |
 | B-05 | Text version (mobile, no WebGL, accessibility) | FR-10, NFR-01, NFR-03 | Must | 2 | Done |
 | B-06 | Privacy statement, credits, licenses | FR-08, NFR-04 | Must | 2 | Done |
-| B-07 | High school, completed subjects, hobbies, future plans | FR-03, FR-04, FR-05, FR-07 | Must | 2 | Waiting for owner input |
+| B-07 | High school, completed subjects, hobbies, future plans | FR-03, FR-04, FR-05, FR-07 | Must | 3 | Done (data from the owner, translated to kk/ru/en) |
 | B-08 | Lazy-load three.js; .htaccess (HTTPS, MIME, headers) | NFR-05, NFR-06 | Should | 2 | Done |
 | B-09 | Automated checks (`npm run check`) | NFR-07 | Should | 2 | Done |
 | B-10 | Agentic code review and fixes | T7 | Must | 2 | Done (see docs/05) |

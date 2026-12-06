@@ -5,6 +5,7 @@ import { useContent, useLang } from './i18n'
 import { LangSwitch } from './LangSwitch'
 import { TextSite } from './text/TextSite'
 import { VersionSwitch } from './VersionSwitch'
+import { LoadingScreen } from './LoadingScreen'
 
 // The 3D scene (three.js + models) is only downloaded for the 3D version.
 const Stage3D = lazy(() => import('./Stage3D'))
@@ -113,7 +114,7 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
   return (
     <>
       <FallbackToText onError={onShowText}>
-        <Suspense fallback={<div className="loader">{c.ui.loading}…</div>}>
+        <Suspense fallback={<LoadingScreen />}>
           <Stage3D focused={focused} onFocus={focus} onMiss={() => setFocused(false)} onFail={onShowText} />
         </Suspense>
       </FallbackToText>

@@ -215,7 +215,7 @@ canvas {
   color: #8f8f8f;
 }
 
-/* ---------- loader ---------- */
+/* ---------- loader (same look as the text version) ---------- */
 .loader {
   position: fixed;
   inset: 0;
@@ -224,36 +224,65 @@ canvas {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: #efede9;
-  color: #86868b;
-  font-size: 14px;
-  font-weight: 500;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: 'Inter Variable', Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   transition: opacity 0.6s;
 }
 .loader.is-done {
   opacity: 0;
   pointer-events: none;
 }
+.loader-glow {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -70%;
+  height: 110%;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.7;
+  background: radial-gradient(closest-side, rgba(30, 160, 100, 0.85), rgba(30, 160, 100, 0) 75%);
+  pointer-events: none;
+}
+.loader-name {
+  position: relative;
+  margin: 0 0 36px;
+  padding: 0 20px;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(44px, 8vw, 96px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
 .loader-bar {
-  width: 200px;
-  height: 6px;
-  border-radius: 999px;
+  position: relative;
+  width: 220px;
+  height: 2px;
   overflow: hidden;
-  background: #dcdad5;
+  border-radius: 2px;
+  background: #262626;
 }
 .loader-bar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: #424245;
+  background: #2bd96b;
+  box-shadow: 0 0 8px #2bd96b;
   transition: width 0.2s;
 }
-
-
-
+.loader-text {
+  position: relative;
+  margin-top: 14px;
+  color: #9a9a9a;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
 
 @media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader-bar span,
   .back,
   .back-icon,
   .back-label {

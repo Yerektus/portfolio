@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { useProgress } from '@react-three/drei'
+import { LoadingScreen } from './LoadingScreen'
 import { CAMERA_FOV, INTRO_START, Scene } from './scene/Scene'
 import { useContent } from './i18n'
 import { sound } from './audio/sound'
@@ -61,7 +62,6 @@ export default function Stage3D({ focused, onFocus, onMiss, onFail }: Props) {
 }
 
 function Loader() {
-  const c = useContent()
   const { active, progress } = useProgress()
   const [gone, setGone] = useState(false)
   useEffect(() => {
@@ -71,21 +71,5 @@ function Loader() {
     }
   }, [active, progress])
   if (gone) return null
-  return (
-    <div className={`loader ${!active && progress === 100 ? 'is-done' : ''}`}>
-      <span aria-hidden>
-        {c.ui.loading} {Math.round(progress)}%
-      </span>
-      <span
-        className="loader-bar"
-        role="progressbar"
-        aria-label={c.ui.loading}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress)}
-      >
-        <span style={{ width: `${progress}%` }} />
-      </span>
-    </div>
-  )
+  return <LoadingScreen progress={progress} done={!active && progress === 100} />
 }

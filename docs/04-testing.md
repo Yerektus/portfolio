@@ -51,16 +51,16 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 
 | Id | Found by | Defect | Correction | Commit |
 |---|---|---|---|---|
-| D-01 | T-10 (automated + visual) | Skip link text black on black — `.t-site a` overrode `.t-skip` colour | More specific rule `.t-site .t-skip { color: #fff }` | 4ff68f7 |
-| D-02 | T-11 (script) | Heading jump h1 → h3 in the About section | Hidden page-level h1; name shown as styled text; sections h2/h3 | 4ff68f7 |
+| D-01 | T-10 (automated + visual) | Skip link text black on black — `.t-site a` overrode `.t-skip` colour | More specific rule `.t-site .t-skip { color: #fff }` | 49b1679 |
+| D-02 | T-11 (script) | Heading jump h1 → h3 in the About section | Hidden page-level h1; name shown as styled text; sections h2/h3 | 49b1679 |
 | D-03 | Visual check during development | In-screen UI sometimes blank: drei `<Html>` re-created its React root when R3F connected events | Stable `portal` container for `<Html>` | iteration 1 |
 | D-04 | Visual check | 1-px dither turned into moiré after the CRT warp | 2-px checker pattern; flat grey when zoomed out | iteration 1 |
-| D-05 | Content check script | Latin "a" inside Cyrillic surname in ru/kk files | Automatic replacement + permanent mixed-script check in `check-content.mjs` | 8270868 |
-| D-06 | Content check script | List counter treated `[]` as non-empty | Fixed regex; empty required lists now fail the check | 3ec56ce |
+| D-05 | Content check script | Latin "a" inside Cyrillic surname in ru/kk files | Automatic replacement + permanent mixed-script check in `check-content.mjs` | f6bb0f1 |
+| D-06 | Content check script | List counter treated `[]` as non-empty | Fixed regex; empty required lists now fail the check | 67a42d3 |
 
-| D-07 | T-20 (CSP in preview) | drei `useGLTF` instantiated a WebAssembly meshopt decoder (blocked by CSP) and would fetch a Draco decoder from a Google CDN | Decoders disabled (`useGLTF(url, false, false)`) — models use neither | this commit |
-| D-09 | T-22 | Leaving the 3D view disposed the WebGL renderer, which fires `webglcontextlost` and was treated as a 3D failure | The context-loss handler ignores losses after unmount (`Stage3D.tsx`) | this commit |
-| D-08 … D-20 | Agentic review R-03 … R-19 | See `docs/05-ai-workflow.md` | Fixed as listed there | this commit |
+| D-07 | T-20 (CSP in preview) | drei `useGLTF` instantiated a WebAssembly meshopt decoder (blocked by CSP) and would fetch a Draco decoder from a Google CDN | Decoders disabled (`useGLTF(url, false, false)`) — models use neither | cb3f961 |
+| D-09 | T-22 | Leaving the 3D view disposed the WebGL renderer, which fires `webglcontextlost` and was treated as a 3D failure | The context-loss handler ignores losses after unmount (`Stage3D.tsx`) | 0050b76 |
+| D-08 … D-20 | Agentic review R-03 … R-19 | See `docs/05-ai-workflow.md` | Fixed as listed there | cb3f961 |
 
 Agentic review findings and their resolution: see `docs/05-ai-workflow.md`.
 

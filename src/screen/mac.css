@@ -1,0 +1,502 @@
+@font-face {
+  font-family: 'ChicagoFLF';
+  src: url('../assets/fonts/ChicagoFLF.woff') format('woff');
+  font-display: block;
+}
+
+.mac {
+  /* 50% grey checker in 2px cells: 1px cells beat against the screen pixels
+     once the picture is warped and scaled, and turn into moiré */
+  --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2'/%3E%3Crect x='2' y='2' width='2' height='2'/%3E%3C/svg%3E");
+  --chicago: 'ChicagoFLF', 'Chicago', 'Geneva', sans-serif;
+  --geneva: 'Geneva', 'Verdana', 'Helvetica Neue', Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+  /* 840×640 plane behind the glass. The UI lives in .raster and the
+     #crt-warp filter bends it onto the exact shape of the tube (crtWarp.ts);
+     everything outside the tube is masked out, so the gap to the bezel shows
+     the dark tube edge. */
+  color: #000;
+  font-family: var(--geneva);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  cursor: pointer;
+  user-select: none;
+  filter: url(#crt-warp);
+}
+.mac.is-active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='19' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath d='M0.5 0.5v15l3.5-3.5 2.5 6 2-1-2.5-5.5h5z' fill='%23000' stroke='%23fff'/%3E%3C/svg%3E")
+      1 1,
+    default;
+}
+.mac button {
+  font: inherit;
+  color: inherit;
+  cursor: inherit;
+}
+.mac button:focus {
+  outline: none;
+}
+.mac button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+/* ---------------- raster & boot phases ---------------- */
+.raster {
+  position: absolute;
+  overflow: hidden;
+  background: #fff var(--dither) repeat;
+  background-size: 4px 4px;
+  image-rendering: pixelated;
+}
+.raster::after {
+  /* curvature: the tube falls off into shadow towards its edges */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px 26px rgba(0, 0, 0, 0.24);
+  background: radial-gradient(ellipse 75% 70% at 48% 44%, rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.12) 100%);
+}
+/* powered off: dark glass */
+.raster.phase-off,
+.raster.phase-black {
+  background: #151716;
+}
+.raster.phase-off::after {
+  box-shadow: inset 0 0 90px 30px rgba(0, 0, 0, 0.5);
+  background: radial-gradient(ellipse 60% 55% at 46% 40%, rgba(120, 130, 125, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+}
+/* power off: the picture collapses into a bright line, then a dot */
+.raster.phase-shutdown {
+  transform-origin: 50% 50%;
+  animation: crt-off 0.6s cubic-bezier(0.55, 0, 0.85, 0.4) forwards;
+}
+@keyframes crt-off {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1, 0.004);
+    filter: brightness(4);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.012, 0.004);
+    filter: brightness(7);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0, 0);
+    filter: brightness(7);
+    opacity: 0;
+  }
+}
+.boot-happy,
+.boot-welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: boot-in 0.25s steps(2) both;
+}
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 44px 24px;
+  background: #fff;
+  border: 1px solid #000;
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 4px #000;
+  font-family: var(--chicago);
+  font-size: 20px;
+}
+.welcome svg {
+  transform: scale(2);
+  margin: 8px 0 10px;
+}
+.progress {
+  margin-top: 6px;
+  width: 220px;
+  height: 12px;
+  border: 1px solid #000;
+  background: #fff;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: #000 var(--dither);
+  background-size: 4px 4px;
+  transform-origin: left;
+  animation: load 1.3s steps(14) forwards;
+}
+
+/* ---------------- menu bar ---------------- */
+.menubar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 24px;
+  z-index: 50000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1px 46px 0;
+  background: #fff;
+  border-bottom: 1px solid #000;
+  font-family: var(--chicago);
+  font-size: 15px;
+}
+.menu-glyph {
+  display: flex;
+}
+.menu-clock {
+  margin-left: auto;
+}
+
+/* ---------------- icons ---------------- */
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 108px;
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+}
+.icon svg {
+  display: block;
+}
+.icon-label {
+  max-width: 106px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 3px;
+  font-size: 13px;
+  line-height: 15px;
+  background: #fff;
+  white-space: nowrap;
+}
+.icon.is-selected svg {
+  filter: invert(1);
+}
+.icon.is-selected .icon-label {
+  background: #000;
+  color: #fff;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 6px;
+  padding: 16px 8px;
+  user-select: none;
+}
+
+/* ---------------- windows ---------------- */
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 2px 2px 0 #000;
+}
+.win-title {
+  position: relative;
+  flex: none;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #000;
+  font-family: var(--chicago);
+  font-size: 15px;
+  touch-action: none;
+}
+.win.is-active .win-title::before {
+  content: '';
+  position: absolute;
+  inset: 4px 2px;
+  background: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px);
+}
+.win-name {
+  position: relative;
+  padding: 0 10px;
+  background: #fff;
+  white-space: nowrap;
+}
+.win-box {
+  position: absolute;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 0 0 0 2px #fff;
+}
+.win-close {
+  left: 9px;
+}
+.win-close:active {
+  background: #000;
+}
+.win-zoom {
+  right: 9px;
+}
+.win-zoom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+.win-info {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 10px 1px;
+  border-bottom: 3px double #000;
+  font-family: var(--chicago);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.win-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.win:not(.is-active) .win-body {
+  overflow-y: hidden;
+}
+.mac.is-active .win-doc .win-body {
+  user-select: text;
+}
+
+/* classic scrollbars (Chromium / Safari) */
+.win-body::-webkit-scrollbar {
+  width: 16px;
+}
+.win-body::-webkit-scrollbar-track {
+  background: #fff var(--dither);
+  background-size: 4px 4px;
+  border-left: 1px solid #000;
+}
+.win-body::-webkit-scrollbar-thumb {
+  background: #fff;
+  border: 1px solid #000;
+  border-right: 0;
+  min-height: 16px;
+}
+.win-body::-webkit-scrollbar-button:single-button {
+  display: block;
+  height: 16px;
+  background: #fff no-repeat center;
+  border-left: 1px solid #000;
+}
+.win-body::-webkit-scrollbar-button:single-button:vertical:decrement {
+  border-bottom: 1px solid #000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 0.5l5 5h-3v4h-4v-4h-3z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E");
+}
+.win-body::-webkit-scrollbar-button:single-button:vertical:increment {
+  border-top: 1px solid #000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 10.5l5-5h-3v-4h-4v4h-3z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E");
+}
+
+/* ---------------- documents ---------------- */
+.doc {
+  padding: 14px 22px 18px;
+}
+.doc h1 {
+  margin: 0;
+  font-family: var(--chicago);
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+.doc h2 {
+  margin: 16px 0 6px;
+  font-family: var(--chicago);
+  font-size: 16px;
+  font-weight: normal;
+}
+.doc p {
+  margin: 0 0 10px;
+}
+.doc hr {
+  border: 0;
+  border-top: 1px solid #000;
+  margin: 10px 0 12px;
+}
+.doc ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.doc li {
+  margin-bottom: 4px;
+}
+.doc-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.doc-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #000;
+  background: #fff;
+}
+.portrait {
+  float: left;
+  width: 220px;
+  height: 272px;
+  margin: 2px 18px 10px 0;
+  border: 1px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  /* 110×136 1-bit raster shown at 2× — keeps the dither crisp and moiré-free */
+  image-rendering: pixelated;
+}
+.doc-sub {
+  margin-bottom: 2px !important;
+  color: #444;
+}
+.doc-hint {
+  margin-top: 16px !important;
+  padding: 6px 8px;
+  border: 1px dotted #000;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chips span {
+  padding: 0 7px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.kv,
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kv th {
+  text-align: left;
+  font-family: var(--chicago);
+  font-weight: normal;
+  font-size: 15px;
+  padding: 7px 16px 7px 0;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.kv td {
+  padding: 6px 0;
+}
+.kv tr + tr > *,
+.tbl tr + tr > * {
+  border-top: 1px dotted #000;
+}
+.tbl td {
+  padding: 6px 0;
+}
+.tbl td:first-child {
+  white-space: nowrap;
+  padding-right: 16px;
+}
+.tbl td:last-child {
+  text-align: right;
+  color: #444;
+}
+.lead {
+  font-size: 16px;
+}
+.quote {
+  padding-left: 12px;
+  border-left: 3px solid #000;
+  font-style: italic;
+}
+.clear {
+  clear: both;
+}
+.record {
+  padding: 2px 0 10px;
+}
+.record + .record {
+  border-top: 1px dotted #000;
+  padding-top: 8px;
+}
+.record h2 {
+  margin: 6px 0 2px !important;
+}
+.record p {
+  margin: 4px 0 8px;
+}
+
+
+.mac a {
+  color: #000;
+  text-decoration: underline;
+}
+.mac a.is-hover {
+  background: #000;
+  color: #fff;
+}
+
+@keyframes load {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Seen from afar the 1-px dither turns into moiré, so the overview uses
+   flat greys of the same average tone; the pattern appears once zoomed in. */
+.mac:not(.is-active) .raster:not(.phase-off):not(.phase-black) {
+  background: #8f8f8f;
+}
+.mac:not(.is-active) .win.is-active .win-title::before {
+  background: #8a8a8a;
+}
+.mac:not(.is-active) .win-body::-webkit-scrollbar-track {
+  background: #9a9a9a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raster.phase-shutdown {
+    animation: none;
+    opacity: 0;
+  }
+  .progress span,
+  .boot-happy,
+  .boot-welcome {
+    animation: none;
+  }
+}

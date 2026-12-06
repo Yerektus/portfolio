@@ -111,7 +111,7 @@ canvas {
 
 
 
-/* top-right controls: language, sound */
+/* top-right controls: sound (the language is chosen inside the computer) */
 .top-controls {
   position: absolute;
   top: 18px;

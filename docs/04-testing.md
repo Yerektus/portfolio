@@ -24,10 +24,10 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 
 | Id | Area | Steps | Expected | Result (local) |
 |---|---|---|---|---|
-| T-01 | Navigation, intro | Open `/` on desktop, wait for the opening camera move | Camera descends from above to the desk; language switcher, sound button and the 3D / 2D switch visible | Pass |
+| T-01 | Navigation, intro | Open `/` on desktop, wait for the opening camera move | Camera descends from above to the desk; sound button and the 3D / 2D switch visible (the language is chosen inside the computer) | Pass |
 | T-02 | Navigation, 3D | Hover the computer, click the screen | Silhouette outline on hover; camera zooms in; boot (chime → welcome) → Finder with "Portfolio" and "About Me" | Pass |
 | T-03 | Navigation, 3D | In the Finder double-click Work → Dresscode, drag a window, press 3, close a window, press Esc | Folder and file open in windows; drag moves; 3 opens Projects; close box closes; Esc returns and the CRT shuts down | Pass |
-| T-04 | Language switching (3D) | Open `/?lang=kk&view=3d`, zoom in, press РУС | Kazakh UI with correct ә ғ қ ң ө ұ ү і; after РУС the open windows re-render in Russian; URL `?lang=ru` | Pass |
+| T-04 | Language switching (3D) | Open `/?lang=kk&view=3d`, zoom in, press РУС in the screen's menu bar | Kazakh UI with correct ә ғ қ ң ө ұ ү і; after РУС the open windows re-render in Russian; URL `?lang=ru` | Pass |
 | T-05 | Language switching (text) | In the text version press ҚАЗ / РУС / ENG | All nav labels, headings, content, `<html lang>`, title and meta description change | Pass |
 | T-06 | Language persistence | Choose РУС, reload `/` without parameters | Site opens in Russian (localStorage) | Pass |
 | T-07 | Content completeness | `npm run check:content`; open Education in both views | All lists filled in all three languages | **Fail** — subjects, interests, plans, high school still empty (B-07, waiting for owner) |

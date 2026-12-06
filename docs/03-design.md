@@ -17,7 +17,7 @@ See `diagrams/sitemap.mmd`. One content tree, two views:
 - **3D view** (desktop default): desk → click the Apple II → boot → Finder window "Portfolio" with *About Me, Work/, Projects/, Education/, Skills, Contact*. Folders contain one file per job, project, certificate list, etc.
 - **Text version** (phones, no WebGL, or the "Text version" button): one page with sections *About, Education, Experience, Projects, Achievements & activities, Skills, Contact* and anchor navigation.
 
-Both views and all three languages are reachable from each other at any time (language switcher and view button are always visible).
+Both versions are reachable at any time through the 3D / 2D switch. The language is chosen in the top-right corner of the text version and, in the 3D version, inside the computer: ҚАЗ / РУС / ENG in the menu bar of the classic-Mac screen.
 
 ## 2. Low-fidelity wireframes
 
@@ -80,7 +80,7 @@ Both views and all three languages are reachable from each other at any time (la
 
 ## 4. Navigation
 
-- 3D: click/tap the computer → screen; double-click folders/files; drag windows by the title bar; keys 1–6 open the main items; Esc or the ‹ button leaves (the computer shuts down).
+- 3D: click/tap the computer → screen; choose the language in the screen's menu bar; double-click folders/files; drag windows by the title bar; keys 1–6 open the main items; Esc or the ‹ button leaves (the computer shuts down).
 - Text: floating section navigation with an active-section dot (a horizontal bar on phones), language switcher top right, 3D / 2D switch at the bottom (desktop only).
 
 ## 5. Language switching

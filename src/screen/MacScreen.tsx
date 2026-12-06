@@ -7,7 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { useContent, useLang } from '../i18n'
+import { LANGS, setLang, useContent, useLang } from '../i18n'
 import { sound } from '../audio/sound'
 import { WARP } from './crtWarp'
 import { makeFS, SHORTCUTS, type FsNode } from './finder'
@@ -311,7 +311,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
     }
     if (!active) return
     // hover highlight for links (native :hover would follow the unwarped DOM)
-    const target = elementUnder(e.clientX, e.clientY)?.el.closest('a') ?? null
+    const target = elementUnder(e.clientX, e.clientY)?.el.closest('a, .menu-lang button') ?? null
     if (target === hoverRef.current) return
     hoverRef.current?.classList.remove('is-hover')
     target?.classList.add('is-hover')
@@ -405,6 +405,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
                   <MenuGlyph />
                 </span>
                 <span className="menu-name">{c.person.name}</span>
+                <MenuLang />
                 <Clock />
               </div>
 
@@ -448,6 +449,31 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
 /* ------------------------------------------------------------------ */
 
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ' } as const
+
+/** Language choice in the menu bar (in the 3D view the language is changed inside the computer). */
+function MenuLang() {
+  const c = useContent()
+  const lang = useLang()
+  return (
+    <span className="menu-lang" role="group" aria-label={c.ui.language}>
+      {LANGS.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          lang={l.id}
+          aria-pressed={l.id === lang}
+          aria-label={l.name}
+          onClick={(e) => {
+            e.stopPropagation()
+            setLang(l.id)
+          }}
+        >
+          {l.label}
+        </button>
+      ))}
+    </span>
+  )
+}
 
 function Clock() {
   const lang = useLang()

@@ -122,7 +122,6 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
       <div className={`overlay ${focused ? 'is-focused' : ''}`}>
         <h1 className="sr-only">{c.meta.title}</h1>
         <div className="top-controls">
-          <LangSwitch />
           <SoundToggle />
         </div>
         {focused && (

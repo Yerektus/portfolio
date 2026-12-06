@@ -39,7 +39,7 @@
 | Id | Requirement |
 |---|---|
 | FR-01 | The home view shows a short introduction (name, role, city, status) and a clearly visible language selector. |
-| FR-02 | The visitor can switch between Kazakh, Russian and English from every view (3D overview, zoomed-in screen, text version); the choice is remembered. |
+| FR-02 | The visitor can switch between Kazakh, Russian and English in both versions — in the 3D version inside the computer (menu bar of the screen), in the text version in the top-right corner; the choice is remembered. |
 | FR-03 | The site presents education: KBTU, major (Computer Science), study period and previous high school. |
 | FR-04 | The site lists completed subjects with short accurate descriptions. |
 | FR-05 | The site presents achievements, certificates, extracurricular activities, volunteering and hobbies/interests. |
@@ -70,7 +70,7 @@
 - **AC-02** Given I open the site on a phone, When the page has loaded, Then I see the text version with the portrait, name, role and introduction without zooming.
 
 **US-02** As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand everything in my language.
-- **AC-03** Given any view, When I press "ҚАЗ", Then all navigation labels, buttons, headings and content switch to Kazakh and `<html lang="kk">` is set.
+- **AC-03** Given the text version or the computer's screen in the 3D version, When I press "ҚАЗ", Then all navigation labels, buttons, headings and content switch to Kazakh and `<html lang="kk">` is set.
 - **AC-04** Given I chose a language before, When I open the site again, Then it opens in that language.
 
 **US-03** As a teacher, I want to find education, subjects and plans, so that I can check the required content.

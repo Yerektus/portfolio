@@ -158,8 +158,29 @@
 .menu-glyph {
   display: flex;
 }
-.menu-clock {
+.menu-lang {
+  display: flex;
+  gap: 2px;
   margin-left: auto;
+}
+.menu-lang button {
+  height: 22px;
+  padding: 0 7px;
+  font: inherit;
+  color: #000;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.mac .menu-lang button.is-hover {
+  background: #ddd;
+}
+.mac .menu-lang button[aria-pressed='true'] {
+  background: #000;
+  color: #fff;
+}
+.menu-clock {
+  margin-left: 14px;
 }
 
 /* ---------------- icons ---------------- */

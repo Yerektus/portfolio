@@ -62,9 +62,9 @@ The sub-agent returned 20 findings (R-01 … R-20). I checked every important on
 |---|---|---|
 | R-20 | NFR-02 "every section ≤ 2 clicks" is not met in the 3D view; open files on single click | Double-click is the authentic Finder interaction that the 3D view recreates, and touch devices already open on a single tap. The requirement is about reaching content quickly, which the text version (one click on a nav anchor) satisfies; NFR-02 was clarified to apply to the text version, and the 3D view is the optional, exploratory one |
 
-### Needs the owner's decision / data
+### Owner's decisions and data
 
-| Id | Finding | Status |
+| Id | Finding | Decision |
 |---|---|---|
 | R-01 | High school, completed subjects, hobbies, plans missing | Resolved: I supplied the data (Lyceum No. 20 Taldykorgan, 7 subjects, reading and drawing, master's and doctorate); the AI translated it and wrote general course descriptions, which I checked |
-| R-10 | CC BY 4.0 credit for the Apple II model not shown in the 3D view | Credit is in the text-version footer and THIRD_PARTY_NOTICES.md; decision pending on adding it to the 3D view |
+| R-10 | CC BY 4.0 credit for the Apple II model not shown in the 3D view | **Rejected as a change, by my decision:** the credit stays only in the 2D (text) version footer and in `THIRD_PARTY_NOTICES.md`. The 2D version is one click away from the 3D view (3D / 2D switch), and CC BY allows attribution "in any reasonable manner based on the medium"; adding text over the 3D scene would clutter it |

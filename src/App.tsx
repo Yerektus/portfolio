@@ -1,4 +1,5 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import '@fontsource-variable/inter'
 import { sound } from './audio/sound'
 import { useContent, useLang } from './i18n'
 import { LangSwitch } from './LangSwitch'

@@ -123,27 +123,6 @@ html[data-view='text'] #root {
   top: 40px;
   right: 40px;
   z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.t-3d {
-  min-height: 42px;
-  padding: 0 16px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-.t-3d:hover {
-  border-color: #fff;
 }
 .t-lang {
   display: flex;
@@ -351,25 +330,27 @@ html[data-view='text'] #root {
   line-height: 1.35;
 }
 
-/* entries: media left, text right */
+/* entries: logo and facts on the left, title and description on the right */
 .t-entry {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 56px;
   align-items: start;
-  padding: 36px 0;
+  padding: 44px 0;
 }
-.t-entry--plain {
-  grid-template-columns: 1fr;
-  padding-left: 276px; /* line up with entries that have a logo */
+.t-entry-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 8px;
 }
 .t-entry + .t-entry {
   border-top: 1px solid var(--line);
 }
 .t-media {
   position: relative;
-  width: 180px;
-  margin: 10px auto 0;
+  flex: none;
+  width: 140px;
 }
 .t-tile {
   position: relative;
@@ -378,7 +359,7 @@ html[data-view='text'] #root {
   place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 24px;
   background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
@@ -388,16 +369,26 @@ html[data-view='text'] #root {
   object-fit: cover;
 }
 .t-entry-body h3 {
-  margin: 0;
+  margin: 0 0 18px;
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(32px, 4vw, 52px);
   line-height: 1.05;
 }
 .t-meta {
-  margin: 10px 0 18px !important;
+  margin: 0 !important;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.t-meta span {
+  display: block;
+}
+.t-entry-aside .t-meta span:first-child {
+  color: #e6e6e6;
+}
+.t-card .t-meta {
+  margin: 4px 0 12px !important;
 }
 .t-muted,
 .t-label {
@@ -405,14 +396,16 @@ html[data-view='text'] #root {
 }
 
 .t-list {
-  margin: 0 0 16px;
-  padding-left: 20px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
 }
 .t-list li {
-  margin-bottom: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
 }
-.t-list li::marker {
-  color: var(--green);
+.t-list li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .t-chips {
@@ -537,7 +530,6 @@ html[data-view='text'] #root {
 @media (prefers-reduced-motion: reduce) {
   .t-button,
   .t-button svg,
-  .t-3d,
   .t-nav a {
     transition: none;
   }
@@ -617,15 +609,24 @@ html[data-view='text'] #root {
   }
   .t-entry {
     grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 28px 0;
+    gap: 18px;
+    padding: 30px 0;
+  }
+  /* on phones the logo sits next to the facts */
+  .t-entry-aside {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-top: 0;
   }
   .t-media {
-    width: 120px;
-    margin: 0;
+    width: 64px;
   }
-    .t-tile {
-    border-radius: 20px;
+  .t-tile {
+    border-radius: 14px;
+  }
+  .t-entry-body h3 {
+    margin-bottom: 14px;
   }
   .t-dl > div {
     grid-template-columns: 1fr;

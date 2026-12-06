@@ -6,7 +6,9 @@ Editable diagram sources (Mermaid): `docs/diagrams/sitemap.mmd`, `sequence-open-
 
 After the first review the owner chose a different look for the main site: inspired by the layout of thibaut.cool — black background, large serif display headings (EB Garamond, SIL OFL), Inter for body text, a floating section navigation with a green dot on the current section (IntersectionObserver), soft colour glows behind images, white and outlined buttons with arrows. Images are standard colour images (portrait, organisation logos; the KBTU logo is the official file from kbtu.edu.kz). Projects have no decorative icons. The classic-Mac 1-bit style belongs only to the 3D view. The 3D view stays the desktop default (the owner briefly tried the text version as the default and then asked to bring the 3D computer back).
 
-**Human / Machine switch.** A fixed switch at the bottom centre of every view (monospace, dark olive box, radio buttons). *Human* shows the normal site (3D or text version); *Machine* shows the whole portfolio as plain Markdown in the current language (`src/machine/markdown.ts`, generated from the same content files) with a "Copy Markdown" button — convenient for AI agents, parsers and recruiters who paste profiles into tools. URL: `?mode=machine`.
+**Human / Machine switch.** A small fixed switch at the bottom centre of the screen (monospace, dark olive box, radio buttons) chooses the version: *Human* — the text version, *Machine* — the 3D computer. It replaces the separate "Text version" / "3D version" buttons and is not shown on phones or without WebGL (only the text version is available there).
+
+**Entries** (experience, projects, education) have two columns: the logo (if any) and the facts (organisation, type, period) one per line on the left; the title, description and tags on the right. No bullet characters are used anywhere: lists are separated by thin lines and facts by line breaks or commas.
 
 ## 1. Sitemap
 
@@ -79,7 +81,7 @@ Both views and all three languages are reachable from each other at any time (la
 ## 4. Navigation
 
 - 3D: click/tap the computer → screen; double-click folders/files; drag windows by the title bar; keys 1–6 open the main items; Esc or the ‹ button leaves (the computer shuts down).
-- Text: floating section navigation with an active-section dot (a horizontal bar on phones), language switcher and "3D version" button top right (the button is hidden on phones).
+- Text: floating section navigation with an active-section dot (a horizontal bar on phones), language switcher top right, Human / Machine switch at the bottom (desktop only).
 
 ## 5. Language switching
 

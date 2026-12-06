@@ -37,8 +37,8 @@ export type Content = {
     language: string
     textVersion: string
     view3d: string
-    /** Human / Machine switch: the normal site or plain Markdown for AI agents and parsers. */
-    audience: { label: string; human: string; machine: string; copy: string; copied: string }
+    /** Switch at the bottom: Human = text version, Machine = 3D computer. */
+    versionSwitch: { label: string; human: string; machine: string }
     skipToContent: string
     sections: string
     welcome: string

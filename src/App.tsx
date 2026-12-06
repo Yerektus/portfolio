@@ -3,7 +3,7 @@ import { sound } from './audio/sound'
 import { useContent, useLang } from './i18n'
 import { LangSwitch } from './LangSwitch'
 import { TextSite } from './text/TextSite'
-import { AudienceSwitch, MachineView, type Audience } from './machine/Machine'
+import { VersionSwitch } from './VersionSwitch'
 
 // The 3D scene (three.js + models) is only downloaded for the 3D version.
 const Stage3D = lazy(() => import('./Stage3D'))
@@ -53,30 +53,21 @@ export default function App() {
   const c = useContent()
   const lang = useLang()
   const [view, setViewState] = useState<View>(initialView)
-  const [audience, setAudienceState] = useState<Audience>(() =>
-    new URLSearchParams(window.location.search).get('mode') === 'machine' ? 'machine' : 'human',
-  )
-
-  const setAudience = useCallback((a: Audience) => {
-    setAudienceState(a)
-    const url = new URL(window.location.href)
-    if (a === 'machine') url.searchParams.set('mode', 'machine')
-    else url.searchParams.delete('mode')
-    window.history.replaceState(null, '', url)
-    window.scrollTo(0, 0)
-  }, [])
+  // phones and browsers without WebGL only get the text version, so no switch
+  const [can3D] = useState(() => !isHandheld() && hasWebGL())
 
   const setView = useCallback((v: View) => {
     setViewState(v)
     const url = new URL(window.location.href)
     url.searchParams.set('view', v)
     window.history.replaceState(null, '', url)
+    window.scrollTo(0, 0)
   }, [])
 
   // global styles differ per view (the 3D view locks page scrolling)
   useEffect(() => {
-    document.documentElement.dataset.view = audience === 'machine' ? 'machine' : view
-  }, [view, audience])
+    document.documentElement.dataset.view = view
+  }, [view])
 
   // page language, title and description follow the selected language
   useEffect(() => {
@@ -87,14 +78,8 @@ export default function App() {
 
   return (
     <>
-      {audience === 'machine' ? (
-        <MachineView />
-      ) : view === 'text' ? (
-        <TextSite onShow3D={() => setView('3d')} />
-      ) : (
-        <Experience3D onShowText={() => setView('text')} />
-      )}
-      <AudienceSwitch value={audience} onChange={setAudience} />
+      {view === 'text' ? <TextSite /> : <Experience3D onShowText={() => setView('text')} />}
+      {can3D && <VersionSwitch value={view} onChange={setView} />}
     </>
   )
 }
@@ -147,9 +132,6 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
         )}
         <div className="top-controls">
           <LangSwitch />
-          <button className="pill" onClick={onShowText}>
-            {c.ui.textVersion}
-          </button>
           <SoundToggle />
         </div>
         {focused && (

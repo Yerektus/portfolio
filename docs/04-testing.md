@@ -24,14 +24,14 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 
 | Id | Area | Steps | Expected | Result (local) |
 |---|---|---|---|---|
-| T-01 | Navigation, intro | Open `/` on desktop, wait for the opening camera move | Camera descends from above to the desk; language switcher, "Text version" and sound buttons visible | Pass |
+| T-01 | Navigation, intro | Open `/` on desktop, wait for the opening camera move | Camera descends from above to the desk; language switcher, sound button and the Human / Machine switch visible | Pass |
 | T-02 | Navigation, 3D | Hover the computer, click the screen | Silhouette outline on hover; camera zooms in; boot (chime → welcome) → Finder with "Portfolio" and "About Me" | Pass |
 | T-03 | Navigation, 3D | In the Finder double-click Work → Dresscode, drag a window, press 3, close a window, press Esc | Folder and file open in windows; drag moves; 3 opens Projects; close box closes; Esc returns and the CRT shuts down | Pass |
 | T-04 | Language switching (3D) | Open `/?lang=kk&view=3d`, zoom in, press РУС | Kazakh UI with correct ә ғ қ ң ө ұ ү і; after РУС the open windows re-render in Russian; URL `?lang=ru` | Pass |
 | T-05 | Language switching (text) | In the text version press ҚАЗ / РУС / ENG | All nav labels, headings, content, `<html lang>`, title and meta description change | Pass |
 | T-06 | Language persistence | Choose РУС, reload `/` without parameters | Site opens in Russian (localStorage) | Pass |
 | T-07 | Content completeness | `npm run check:content`; open Education in both views | All lists filled in all three languages | **Fail** — subjects, interests, plans, high school still empty (B-07, waiting for owner) |
-| T-08 | Responsive layout | Load `/?lang=kk` in a 386 px wide frame | Text version chosen automatically, no horizontal scroll, 3D button hidden, no three.js/model requests | Pass (0 requests to Stage3D/.glb; `scrollWidth = innerWidth`) |
+| T-08 | Responsive layout | Load `/?lang=kk` in a 386 px wide frame | Text version chosen automatically, no horizontal scroll, no Human / Machine switch, no three.js/model requests | Pass (0 requests to Stage3D/.glb; `scrollWidth = innerWidth`) |
 | T-09 | Links | Check every in-page anchor and asset reference | All 7 nav anchors have targets; all 15 referenced assets exist (`check-content`) | Pass |
 | T-10 | Accessibility — keyboard | In the text version press Tab, then Enter | "Skip to content" appears and focus moves to `#content` | **Fail → fixed** (D-01): link text was invisible; pass after fix |
 | T-11 | Accessibility — semantics | Script: images without alt, unnamed buttons, heading order, landmarks, `lang` | 0 images without alt, 0 unnamed buttons, 1 h1, no heading jumps | **Fail → fixed** (D-02): h1 → h3 jump; pass after fix (heading order 1,2,3,3,3,2…) |
@@ -44,7 +44,7 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 | T-19 | Accessibility — keyboard (3D) | Production build: Tab, Enter, wait, Tab, Enter | "Open the computer" receives focus; Enter boots; focus lands on "About Me"; Tab+Enter opens "Work" | Pass (after R-04/R-05 fixes) |
 | T-20 | Security headers / CSP | `npm run preview` (sends the production CSP), open the 3D and text versions, read the console | No CSP violations; models, textures, sounds, warp map load | **Fail → fixed** (D-07): WebAssembly decoder blocked by CSP; pass after disabling unused decoders |
 | T-21 | Performance (phones) | Text version: list network resources | 0 requests for three.js chunk, .glb models or .mp3 sounds | Pass (after R-08 fix) |
-| T-22 | Human / Machine switch | In the 3D and text versions choose Machine, switch language, choose Human; repeat in a 386 px frame | Markdown of all content in the chosen language; Human returns to the same view; no horizontal scroll on the phone | **Fail → fixed** (D-09): from the 3D view, Human opened the text version because unmounting the canvas fired `webglcontextlost`; pass after fix |
+| T-22 | Human / Machine switch | In the text version choose Machine, then Human; switch language in between | Machine opens the 3D computer, Human returns to the text version; URL `?view=` follows; the switch is absent on phones | **Fail → fixed** (D-09): leaving the 3D view fired `webglcontextlost` (renderer disposed on unmount), which was treated as a 3D failure; pass after fix |
 | T-18 | Deployed site | Open the HTTPS URL, repeat T-01…T-14 | Same results over HTTPS; HTTP redirects to HTTPS | pending (after launch) |
 
 ## 3. Defects and corrections
@@ -59,7 +59,7 @@ Environment for local runs: macOS, Chrome (desktop 1440×705 and a 386 px wide i
 | D-06 | Content check script | List counter treated `[]` as non-empty | Fixed regex; empty required lists now fail the check | 3ec56ce |
 
 | D-07 | T-20 (CSP in preview) | drei `useGLTF` instantiated a WebAssembly meshopt decoder (blocked by CSP) and would fetch a Draco decoder from a Google CDN | Decoders disabled (`useGLTF(url, false, false)`) — models use neither | this commit |
-| D-09 | T-22 | Leaving the 3D view (to Machine) disposed the WebGL renderer, which fires `webglcontextlost` and was treated as a 3D failure | The context-loss handler ignores losses after unmount (`Stage3D.tsx`) | this commit |
+| D-09 | T-22 | Leaving the 3D view disposed the WebGL renderer, which fires `webglcontextlost` and was treated as a 3D failure | The context-loss handler ignores losses after unmount (`Stage3D.tsx`) | this commit |
 | D-08 … D-20 | Agentic review R-03 … R-19 | See `docs/05-ai-workflow.md` | Fixed as listed there | this commit |
 
 Agentic review findings and their resolution: see `docs/05-ai-workflow.md`.
@@ -77,7 +77,7 @@ Agentic review findings and their resolution: see `docs/05-ai-workflow.md`.
 | Topic | Status |
 |---|---|
 | HTTPS | `.htaccess` redirects HTTP → HTTPS (proxy-safe condition); free SSL on the InfinityFree subdomain — verify after launch |
-| Input validation | The site accepts no user input (no forms, no query parameters other than whitelisted `lang`, `view` and `mode`, which are validated against fixed values) |
+| Input validation | The site accepts no user input (no forms, no query parameters other than whitelisted `lang` and `view`, which are validated against fixed values) |
 | Secret handling | No API keys, tokens or passwords in the code or repository; hosting credentials are never committed or submitted |
 | External links | `target="_blank"` with `rel="noreferrer"` (prevents reverse tabnabbing) |
 | Headers | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` in `.htaccess` |

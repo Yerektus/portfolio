@@ -9,7 +9,19 @@ import { useContent } from '../i18n'
 import { LangSwitch } from '../LangSwitch'
 import './text.css'
 
-const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' • ')
+/** Content uses " · " inside some fields; the site shows commas instead (no bullets). */
+const clean = (s: string) => s.replaceAll(' · ', ', ')
+/** "Feb 2026 — Apr 2026 (3 mos)" */
+const when = (period?: string, duration?: string) => (period && duration ? `${period} (${duration})` : period || duration)
+
+/** Small grey facts, one per line. */
+const Meta = ({ lines }: { lines: (string | undefined)[] }) => (
+  <p className="t-meta">
+    {lines.filter(Boolean).map((l) => (
+      <span key={l}>{clean(l!)}</span>
+    ))}
+  </p>
+)
 
 /** Colour logos (public/img); `org` builds the translated alt text. */
 const LOGOS = {
@@ -62,6 +74,7 @@ function Media({ glow, children }: { glow: string; children: ReactNode }) {
   )
 }
 
+/** Left: logo (optional) and facts; right: title and description. */
 function Entry({
   media,
   title,
@@ -70,15 +83,17 @@ function Entry({
 }: {
   media?: ReactNode
   title: string
-  meta: string
+  meta: (string | undefined)[]
   children?: ReactNode
 }) {
   return (
-    <article className={media ? 't-entry' : 't-entry t-entry--plain'}>
-      {media}
+    <article className="t-entry">
+      <div className="t-entry-aside">
+        {media}
+        <Meta lines={meta} />
+      </div>
       <div className="t-entry-body">
         <h3>{title}</h3>
-        <p className="t-meta">{meta}</p>
         {children}
       </div>
     </article>
@@ -107,7 +122,7 @@ const Arrow = () => (
   </svg>
 )
 
-export function TextSite({ onShow3D }: { onShow3D: () => void }) {
+export function TextSite() {
   const c = useContent()
   const h = c.ui.headings
   const active = useActiveSection()
@@ -149,9 +164,6 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
       </nav>
 
       <div className="t-lang-wrap">
-        <button type="button" className="t-3d" onClick={onShow3D}>
-          {c.ui.view3d}
-        </button>
         <LangSwitch className="t-lang" />
       </div>
 
@@ -167,7 +179,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
           <p className="t-hero-name">{c.person.name}</p>
           <p className="t-hero-lead">{c.intro}</p>
           <p className="t-status">
-            <span className="t-dot" aria-hidden /> {c.person.status}
+            <span className="t-dot" aria-hidden /> {clean(c.person.status)}
           </p>
         </section>
 
@@ -214,7 +226,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
                 </Media>
               }
               title={e.role}
-              meta={join(e.org, e.meta, e.period, e.duration)}
+              meta={[e.org, e.meta, when(e.period, e.duration)]}
             >
               <p>{e.summary}</p>
               <List items={e.did} />
@@ -229,7 +241,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
             <Entry
               key={p.name}
               title={p.name}
-              meta={join(p.role, p.period)}
+              meta={[p.role, p.period]}
             >
               <p>{p.summary}</p>
               <List items={p.details} />
@@ -246,7 +258,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
               </Media>
             }
             title={c.education.school}
-            meta={join(c.education.degree, c.education.period)}
+            meta={[c.education.degree, c.education.period]}
           >
             <List items={c.education.details} />
             <p>
@@ -256,7 +268,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
           {c.highSchool && (
             <Entry
               title={c.highSchool.name}
-              meta={join(h.highSchool, c.highSchool.period)}
+              meta={[h.highSchool, c.highSchool.period]}
             >
               <p>{c.highSchool.text}</p>
             </Entry>
@@ -282,7 +294,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
             {c.certificates.map((x) => (
               <div className="t-card" key={x.name}>
                 <h4>{x.name}</h4>
-                <p className="t-meta">{join(x.by, `${c.ui.labels.issued} ${x.date}`)}</p>
+                <Meta lines={[x.by, `${c.ui.labels.issued} ${x.date}`]} />
                 <p>{x.text}</p>
                 {x.skills.length > 0 && <Chips items={x.skills} />}
               </div>
@@ -293,7 +305,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
             {c.honors.map((x) => (
               <div className="t-card" key={x.name}>
                 <h4>{x.name}</h4>
-                <p className="t-meta">{join(x.by, x.date)}</p>
+                <Meta lines={[x.by, x.date]} />
                 <p>{x.text}</p>
               </div>
             ))}
@@ -305,7 +317,7 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
                 <h4>
                   {v.role}, {v.org}
                 </h4>
-                <p className="t-meta">{join(v.period, v.duration)}</p>
+                <Meta lines={[when(v.period, v.duration)]} />
                 <p>{v.text}</p>
               </div>
             ))}

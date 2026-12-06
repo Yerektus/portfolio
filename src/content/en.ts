@@ -18,7 +18,7 @@ export const en: Content = {
     language: 'Language',
     textVersion: 'Text version',
     view3d: '3D version',
-    audience: { label: 'Version for', human: 'Human', machine: 'Machine', copy: 'Copy Markdown', copied: 'Copied' },
+    versionSwitch: { label: 'Version', human: 'Human', machine: 'Machine' },
     skipToContent: 'Skip to content',
     sections: 'Sections',
     welcome: 'Welcome to my portfolio',

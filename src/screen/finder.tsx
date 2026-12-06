@@ -75,7 +75,12 @@ function Chips({ items }: { items: string[] }) {
   )
 }
 
-const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ')
+/** Facts on one line, separated by commas (no bullets); " · " inside content becomes a comma too. */
+const join = (...parts: (string | undefined)[]) =>
+  parts
+    .filter(Boolean)
+    .map((p) => p!.replaceAll(' · ', ', '))
+    .join(', ')
 
 function RecordItem({ title, sub, children }: { title: string; sub: string; children?: ReactNode }) {
   return (
@@ -186,7 +191,7 @@ export function makeFS(c: Content): Record<string, FsNode> {
           <h1>{c.person.name}</h1>
           <p className="doc-sub">{c.person.title}</p>
           <p className="doc-sub">{c.person.location}</p>
-          <p className="doc-sub">● {c.person.status}</p>
+          <p className="doc-sub">{join(c.person.status)}</p>
           <hr />
           {c.about.map((p) => (
             <p key={p}>{p}</p>
@@ -412,7 +417,7 @@ export function makeFS(c: Content): Record<string, FsNode> {
               </tr>
               <tr>
                 <th>{ui.labels.status}</th>
-                <td>{c.person.status}</td>
+                <td>{join(c.person.status)}</td>
               </tr>
             </tbody>
           </table>

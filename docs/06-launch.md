@@ -29,7 +29,7 @@
 
 ## 3. Reflection (400–600 words)
 
-*527 words.*
+*554 words.*
 
 I wanted to build a personal website that felt memorable without sacrificing practicality: a 3D Apple II sitting on a desk that boots into a classic Mac Finder showcasing my portfolio, paired with a clean 2D fallback containing the exact same content for mobile devices and screen readers—all available in Kazakh, Russian, and English. The final product is a static Vite + React application supporting both modes, hosted on a free InfinityFree subdomain.
 
@@ -37,6 +37,6 @@ My biggest engineering takeaway was how much easier development becomes once you
 
 Collaborating with an AI agent (Claude Code) completely shifted how I allocated my time. It excelled at deep technical tasks and research, such as sourcing a properly licensed 3D model, shrinking it from 114 MB down to 7.6 MB, and mapping the interactive UI onto curved CRT glass without breaking pointer accuracy. Where it struggled was grasping nuance and intent. Asking it to "bring back the old UX" caused it to reconstruct an entire desktop environment instead of just reapplying the retro Macintosh aesthetic, while requesting a "Human / Machine" toggle resulted in a raw Markdown view rather than a switcher between the 3D and 2D layouts. That taught me to specify exact outcomes and verify every single change in the browser myself. I also treated its code reviews critically: I implemented most suggestions, adjusted three (such as enforcing a Content Security Policy while omitting HSTS in case the free SSL certificate expires), and overruled one to preserve double-clicking in Finder for authenticity. Meanwhile, personal details stayed strictly in my hands—the AI deliberately left placeholders blank rather than hallucinating data, and I filled in the real information.
 
-The toughest design challenge was striking the right balance between an immersive 3D scene, fast load times, and accessibility. I solved this by defaulting to 3D on desktop, serving the 2D version on phones, and lazy-loading Three.js alongside the 3D assets only when a user actually enters the 3D view. Deployment brought its own surprise: even though my hosting account was live, the fresh subdomain remained unreachable due to DNS propagation delays—a clear reminder to set up hosting early rather than waiting until the final day.
+The toughest design challenge was striking the right balance between an immersive 3D scene, fast load times, and accessibility. I solved this by defaulting to 3D on desktop, serving the 2D version on phones, and lazy-loading Three.js alongside the 3D assets only when a user actually enters the 3D view. Deployment brought its own surprise: even though my hosting account was live, the fresh subdomain remained unreachable due to DNS propagation delays—a clear reminder to set up hosting early rather than waiting until the final day. Two classmates tested the site. Both found it good overall and liked the 3D visualisation most; they did not report any problems, so no changes were needed.
 
 Looking back, I would draft the requirements before writing any code, get feedback from real users much sooner, and deploy on day one. Moving forward, I plan to pull in my GitHub projects with screenshots and refine the 3D experience for tablet screens.

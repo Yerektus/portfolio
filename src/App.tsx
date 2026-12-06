@@ -93,7 +93,6 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
   const c = useContent()
   const [focused, setFocused] = useState(false)
   const focus = useCallback(() => setFocused(true), [])
-  const openerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -107,11 +106,7 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
   const wasFocused = useRef(false)
   useEffect(() => {
     if (focused && !wasFocused.current) sound.play('crtOn', { volume: 0.7, channel: 'crt' })
-    if (!focused && wasFocused.current) {
-      sound.play('crtOff', { volume: 0.7, channel: 'crt' })
-      // keyboard users get their focus back where they started
-      if (document.activeElement === document.body || !document.activeElement) openerRef.current?.focus()
-    }
+    if (!focused && wasFocused.current) sound.play('crtOff', { volume: 0.7, channel: 'crt' })
     wasFocused.current = focused
   }, [focused])
 
@@ -125,12 +120,6 @@ function Experience3D({ onShowText }: { onShowText: () => void }) {
 
       <div className={`overlay ${focused ? 'is-focused' : ''}`}>
         <h1 className="sr-only">{c.meta.title}</h1>
-        {!focused && (
-          // keyboard access to the 3D computer; visible only when focused (like a skip link)
-          <button ref={openerRef} className="open-computer" onClick={focus}>
-            {c.ui.openComputer}
-          </button>
-        )}
         <div className="top-controls">
           <LangSwitch />
           <SoundToggle />

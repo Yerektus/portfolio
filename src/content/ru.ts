@@ -32,7 +32,6 @@ export const ru: Content = {
     welcome: 'Добро пожаловать в моё портфолио',
     startingUp: 'Запуск',
     close: (name) => `Закрыть «${name}»`,
-    openComputer: 'Открыть компьютер',
     logoAlt: (org) => `Логотип ${org}`,
     items: (n) => `${n} ${plural(n, 'объект', 'объекта', 'объектов')}`,
     present: 'Сейчас',

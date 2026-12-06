@@ -44,7 +44,6 @@ export type Content = {
     welcome: string
     startingUp: string
     close: (name: string) => string
-    openComputer: string
     logoAlt: (org: string) => string
     items: (n: number) => string
     present: string

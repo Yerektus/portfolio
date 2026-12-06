@@ -24,7 +24,6 @@ export const en: Content = {
     welcome: 'Welcome to my portfolio',
     startingUp: 'Starting up',
     close: (name) => `Close ${name}`,
-    openComputer: 'Open the computer',
     logoAlt: (org) => `${org} logo`,
     items: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
     present: 'Present',

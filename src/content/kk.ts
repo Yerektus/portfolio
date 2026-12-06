@@ -24,7 +24,6 @@ export const kk: Content = {
     welcome: 'Портфолиоыма қош келдіңіз',
     startingUp: 'Іске қосылуда',
     close: (name) => `«${name}» жабу`,
-    openComputer: 'Компьютерді ашу',
     logoAlt: (org) => `${org} логотипі`,
     items: (n) => `${n} элемент`,
     present: 'Қазір',

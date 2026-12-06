@@ -37,6 +37,7 @@ export const ru: Content = {
     present: 'Сейчас',
     doubleClickHint: 'Дважды щёлкните по папке, чтобы посмотреть мои работы. Клавиши 1–6 открывают основные разделы, Enter — выбранную иконку.',
     headings: {
+      home: 'Главная',
       now: 'Сейчас',
       story: 'Моя история',
       approach: 'Подход',
@@ -60,6 +61,7 @@ export const ru: Content = {
       experience: 'Опыт',
       projects: 'Проекты',
       achievements: 'Достижения и активности',
+      achievementsShort: 'Достижения',
       contact: 'Контакты',
       privacy: 'Конфиденциальность',
       about: 'Обо мне',

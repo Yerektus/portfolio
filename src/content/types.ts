@@ -48,6 +48,7 @@ export type Content = {
     present: string
     doubleClickHint: string
     headings: {
+      home: string
       now: string
       story: string
       approach: string
@@ -71,6 +72,7 @@ export type Content = {
       experience: string
       projects: string
       achievements: string
+      achievementsShort: string
       contact: string
       privacy: string
       about: string

@@ -3,11 +3,11 @@
 A personal website built as **TSIS #01 (Software Engineering, KBTU)** through a
 documented vibe-coding workflow with **Claude Code**.
 
-The visitor sees a 3D Apple II on a desk. Clicking it zooms into the monitor,
-which boots into a classic-Mac-style Finder with my portfolio split into files
-and folders. Phones, browsers without WebGL and screen-reader users get a
-**text version** with exactly the same content. Everything is available in
-**Kazakh, Russian and English**.
+The main site is a dark, editorial one-page portfolio (large serif headings,
+floating section navigation, soft colour glows) available in **Kazakh,
+Russian and English**. An experimental 3D version — an Apple II on a desk whose
+monitor boots into a classic-Mac Finder with the same content — is kept in the
+code and opens only with `?view=3d` while it is being finished.
 
 ## Stack
 
@@ -47,7 +47,7 @@ tools/crt-warp/   generator for the CRT distortion map
 ## URL parameters
 
 - `?lang=kk|ru|en` — language (also remembered in `localStorage`)
-- `?view=3d|text` — force a version (phones default to `text`)
+- `?view=3d` — experimental 3D version (desktop with WebGL only); default is the main site
 
 ## Deployment (InfinityFree)
 

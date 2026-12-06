@@ -29,6 +29,7 @@ export const kk: Content = {
     present: 'Қазір',
     doubleClickHint: 'Жұмыстарымды көру үшін папканы екі рет басыңыз. 1–6 пернелері негізгі бөлімдерді, Enter таңдалған белгішені ашады.',
     headings: {
+      home: 'Басты бет',
       now: 'Қазір',
       story: 'Менің тарихым',
       approach: 'Тәсілім',
@@ -52,6 +53,7 @@ export const kk: Content = {
       experience: 'Тәжірибе',
       projects: 'Жобалар',
       achievements: 'Жетістіктер мен белсенділік',
+      achievementsShort: 'Жетістіктер',
       contact: 'Байланыс',
       privacy: 'Құпиялылық',
       about: 'Мен туралы',

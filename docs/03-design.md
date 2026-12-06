@@ -2,6 +2,10 @@
 
 Editable diagram sources (Mermaid): `docs/diagrams/sitemap.mmd`, `sequence-open-file.mmd` (sequence diagram), `components.mmd` (component diagram). They render on GitHub and in https://mermaid.live.
 
+## 0. Visual style (iteration 3)
+
+After the first review the owner chose a different look for the main site: inspired by the layout of thibaut.cool — black background, large serif display headings (EB Garamond, SIL OFL), Inter for body text, a floating section navigation with a green dot on the current section (IntersectionObserver), soft colour glows behind images, white and outlined buttons with arrows. Images are standard colour images (portrait, organisation logos). The classic-Mac 1-bit style now belongs only to the experimental 3D view, which is parked behind `?view=3d`.
+
 ## 1. Sitemap
 
 See `diagrams/sitemap.mmd`. One content tree, two views:
@@ -91,6 +95,7 @@ No server storage. `localStorage` keys: `portfolio:lang` (kk/ru/en) and `portfol
 | DD-02 | **Content as typed TypeScript dictionaries**, not JSON files or an i18n library | i18next + JSON; separate HTML pages per language | + compiler catches a missing translation, + no extra dependency, + instant switching without reload; − content edits need a rebuild (acceptable for a personal site) |
 | DD-03 | **Real DOM behind the canvas + SVG warp** for the CRT screen | render UI to a texture on the 3D mesh | + selectable text, links and accessibility of real DOM; − native hit-testing ignores the warp, so pointer remapping was added (`MacScreen.tsx`) |
 | DD-04 | **Static hosting without a contact form** | PHP form on InfinityFree | + no personal data stored, no spam/abuse surface; − visitors contact via LinkedIn instead of a form |
+| DD-06 | **Park the 3D view behind `?view=3d`** and make the editorial text site the default | keep 3D as the desktop default | + one polished, fast, accessible main experience for every visitor and for assessment; − the 3D work is not visible by default |
 | DD-05 | **Lazy-load the 3D chunk** | one bundle | + phones load ~90 kB gzip instead of ~400 kB + models; − one extra request before the 3D scene starts (hidden behind the loader) |
 
 ## 8. Reuse and licensing

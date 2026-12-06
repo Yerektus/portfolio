@@ -29,6 +29,7 @@ export const en: Content = {
     present: 'Present',
     doubleClickHint: 'Double-click a folder to see my work. Keys 1–6 open the main items; Enter opens the selected icon.',
     headings: {
+      home: 'Home',
       now: 'Now',
       story: 'My story',
       approach: 'Approach',
@@ -52,6 +53,7 @@ export const en: Content = {
       experience: 'Experience',
       projects: 'Projects',
       achievements: 'Achievements & activities',
+      achievementsShort: 'Achievements',
       contact: 'Contact',
       privacy: 'Privacy',
       about: 'About me',

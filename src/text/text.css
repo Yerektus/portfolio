@@ -1,0 +1,342 @@
+/* Text version: the same 1-bit classic-Mac look as the 3D screen, but as a
+   normal responsive, accessible page. */
+@font-face {
+  font-family: 'ChicagoFLF';
+  src: url('../assets/fonts/ChicagoFLF.woff') format('woff');
+  font-display: swap;
+}
+
+.t-site {
+  /* ChicagoFLF has Latin only; Cyrillic/Kazakh letters fall back per glyph */
+  --t-head: 'ChicagoFLF', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --t-body: Geneva, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --t-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2'/%3E%3Crect x='2' y='2' width='2' height='2'/%3E%3C/svg%3E");
+  min-height: 100%;
+  background: #fff var(--t-dither);
+  background-size: 4px 4px;
+  color: #000;
+  font-family: var(--t-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+html:has(.t-site),
+html:has(.t-site) body,
+html:has(.t-site) #root {
+  overflow: auto;
+  height: auto;
+  background: #fff;
+}
+
+.t-skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: #000;
+  color: #fff;
+  font-family: var(--t-head);
+}
+.t-skip:focus {
+  top: 8px;
+}
+
+/* menu bar */
+.t-menubar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  background: #fff;
+  border-bottom: 1px solid #000;
+  font-family: var(--t-head);
+}
+.t-brand {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.t-btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 3px 12px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.t-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* language switch (shared component, styled here for the text version) */
+.t-lang {
+  display: flex;
+  border: 1px solid #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.t-lang button {
+  font: inherit;
+  font-family: var(--t-head);
+  font-size: 13px;
+  padding: 3px 9px;
+  min-height: 28px;
+  background: #fff;
+  color: #000;
+  border: 0;
+  cursor: pointer;
+}
+.t-lang button + button {
+  border-left: 1px solid #000;
+}
+.t-lang button[aria-pressed='true'] {
+  background: #000;
+  color: #fff;
+}
+
+/* section nav */
+.t-nav {
+  background: #fff;
+  border-bottom: 3px double #000;
+}
+.t-nav ul {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  max-width: 900px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.t-nav a {
+  display: block;
+  padding: 2px 10px;
+  color: #000;
+  font-family: var(--t-head);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.t-nav a:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* windows */
+.t-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+}
+.t-win {
+  margin: 0 0 28px;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  scroll-margin-top: 56px;
+}
+.t-win-title {
+  position: relative;
+  margin: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #000;
+  font-family: var(--t-head);
+  font-size: 16px;
+  font-weight: normal;
+}
+.t-win-title::before {
+  content: '';
+  position: absolute;
+  inset: 5px 3px;
+  background: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px);
+}
+.t-win-title span {
+  position: relative;
+  padding: 0 12px;
+  background: #fff;
+}
+.t-win-body {
+  padding: 18px 22px 20px;
+}
+.t-win-body > :first-child {
+  margin-top: 0;
+}
+
+.t-site h1 {
+  margin: 0 0 4px;
+  font-family: var(--t-head);
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.15;
+}
+.t-site h3 {
+  margin: 22px 0 8px;
+  font-family: var(--t-head);
+  font-size: 18px;
+  font-weight: normal;
+}
+.t-sub {
+  margin: 0;
+  color: #333;
+}
+.t-intro {
+  margin: 12px 0 0;
+  font-size: 18px;
+}
+.t-hero {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.t-portrait {
+  flex: none;
+  width: 220px;
+  height: 272px;
+  border: 1px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  image-rendering: pixelated;
+}
+.t-site blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid #000;
+  font-style: italic;
+}
+.t-site ul {
+  padding-left: 22px;
+}
+.t-site a {
+  color: #000;
+  text-underline-offset: 3px;
+}
+.t-site a:focus-visible,
+.t-site button:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+.t-item {
+  padding: 14px 0;
+}
+.t-item + .t-item {
+  border-top: 1px dotted #000;
+}
+.t-item-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.t-item h3 {
+  margin: 0;
+}
+.t-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #000;
+}
+.t-item p {
+  margin: 6px 0;
+}
+
+.t-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0 !important;
+  list-style: none;
+}
+.t-chips li {
+  padding: 0 8px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.t-dl {
+  margin: 0;
+}
+.t-dl > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 30%) 1fr;
+  gap: 12px;
+  padding: 8px 0;
+}
+.t-dl > div + div {
+  border-top: 1px dotted #000;
+}
+.t-dl dt {
+  font-family: var(--t-head);
+  font-size: 15px;
+}
+.t-dl dd {
+  margin: 0;
+}
+
+.t-footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  font-size: 13px;
+}
+.t-footer p {
+  margin: 4px 0;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid #000;
+}
+
+/* phones */
+@media (max-width: 767px) {
+  .t-site {
+    font-size: 16px;
+  }
+  .t-3d {
+    display: none; /* the 3D computer is too small to read on a phone */
+  }
+  .t-brand {
+    font-size: 14px;
+  }
+  .t-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .t-win-body {
+    padding: 14px 14px 16px;
+  }
+  .t-site h1 {
+    font-size: 24px;
+  }
+  .t-dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .t-brand {
+    display: none;
+  }
+}

@@ -7,10 +7,10 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { profile } from '../data/profile'
+import { useContent, useLang } from '../i18n'
 import { sound } from '../audio/sound'
 import { WARP } from './crtWarp'
-import { FS, SHORTCUTS, type FsNode } from './finder'
+import { makeFS, SHORTCUTS, type FsNode } from './finder'
 import { HappyComputer, Icon, MenuGlyph, type IconKind } from './icons'
 import './mac.css'
 
@@ -73,9 +73,8 @@ const FIXED: Record<string, Omit<Win, 'id' | 'z'>> = {
   about: { x: 130, y: 166, w: 580, h: 420 },
 }
 
-function initialRect(id: string, openCount: number): Omit<Win, 'id' | 'z'> {
+function initialRect(id: string, node: FsNode, openCount: number): Omit<Win, 'id' | 'z'> {
   if (FIXED[id]) return FIXED[id]
-  const node = FS[id]
   const w = node.kind === 'folder' ? 470 : 560
   const h = node.kind === 'folder' ? 190 : 420
   const k = openCount % 6
@@ -115,6 +114,10 @@ type Props = {
 }
 
 export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
+  const c = useContent()
+  const FS = makeFS(c)
+  const fsRef = useRef(FS)
+  fsRef.current = FS
   const [phase, setPhase] = useState<Phase>('off')
   const [wins, setWins] = useState<Win[]>([])
   const [selected, setSelected] = useState<string | null>(null)
@@ -129,13 +132,14 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
   /* ---------- window management ---------- */
 
   const open = useCallback((id: string) => {
-    if (!FS[id]) return
+    const node = fsRef.current[id]
+    if (!node) return
     zTop.current += 1
     const z = zTop.current
     setWins((ws) =>
       ws.some((w) => w.id === id)
         ? ws.map((w) => (w.id === id ? { ...w, z } : w))
-        : [...ws, { id, z, ...initialRect(id, ws.length) }],
+        : [...ws, { id, z, ...initialRect(id, node, ws.length) }],
     )
     sound.play('click', { volume: 0.8, detune: 0.05 })
   }, [])
@@ -381,7 +385,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
             <div className="boot-welcome">
               <div className="welcome">
                 <MenuGlyph />
-                <div className="welcome-text">Welcome to my portfolio</div>
+                <div className="welcome-text">{c.ui.welcome}</div>
                 <div className="progress" aria-label="Starting up">
                   <span />
                 </div>
@@ -395,7 +399,7 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
                 <span className="menu-glyph">
                   <MenuGlyph />
                 </span>
-                <span className="menu-name">{profile.name}</span>
+                <span className="menu-name">{c.person.name}</span>
                 <Clock />
               </div>
 
@@ -437,13 +441,16 @@ export function MacScreen({ active, onActivate, onHoverChange, remap }: Props) {
 
 /* ------------------------------------------------------------------ */
 
+const LOCALE = { en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ' } as const
+
 function Clock() {
+  const lang = useLang()
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 15000)
     return () => clearInterval(t)
   }, [])
-  return <span className="menu-clock">{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+  return <span className="menu-clock">{now.toLocaleTimeString(LOCALE[lang], { hour: '2-digit', minute: '2-digit' })}</span>
 }
 
 type IconProps = {

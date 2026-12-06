@@ -8,8 +8,10 @@
   /* 50% grey checker in 2px cells: 1px cells beat against the screen pixels
      once the picture is warped and scaled, and turn into moiré */
   --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2'/%3E%3Crect x='2' y='2' width='2' height='2'/%3E%3C/svg%3E");
-  --chicago: 'ChicagoFLF', 'Chicago', 'Geneva', sans-serif;
-  --geneva: 'Geneva', 'Verdana', 'Helvetica Neue', Arial, sans-serif;
+  /* ChicagoFLF/Geneva lack Kazakh Cyrillic (ә ғ қ ң ө ұ ү һ і): the browser
+     falls back per glyph to the next fonts, which have them */
+  --chicago: 'ChicagoFLF', 'Chicago', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --geneva: 'Geneva', 'Verdana', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   position: relative;
   overflow: hidden;
   /* 840×640 plane behind the glass. The UI lives in .raster and the
@@ -427,6 +429,10 @@
 }
 .lead {
   font-size: 16px;
+}
+.small {
+  font-size: 13px;
+  color: #333;
 }
 .quote {
   padding-left: 12px;

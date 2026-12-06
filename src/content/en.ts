@@ -1,40 +1,93 @@
-// All text shown on the computer screen lives here.
-// Sources: LinkedIn profile (linkedin.com/in/yerdos-yerentalov-20875b370), the
-// LinkedIn post about the patent MVP, and the Enactus Winter Camp certificate.
-// To add more contacts (email, Telegram…), append to `contacts` below.
+// English content. Sources: LinkedIn profile, my LinkedIn post about the
+// patent MVP, the Enactus Winter Camp certificate.
+import type { Content } from './types'
 
-export type Entry = {
-  role: string
-  org: string
-  period: string
-  duration?: string
-  meta?: string
-  summary: string
-  did: string[]
-  skills?: string[]
-  highlights?: string[]
-}
+export const en: Content = {
+  meta: {
+    title: 'Yerdos Yerentalov — Full-Stack Web Developer',
+    description:
+      'Personal website of Yerdos Yerentalov, a full-stack web developer and Computer Science student at KBTU in Almaty, Kazakhstan.',
+  },
 
-export type Project = {
-  name: string
-  period: string
-  role?: string
-  summary: string
-  details: string[]
-  tags: string[]
-}
+  ui: {
+    back: 'Back',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+    loading: 'Loading',
+    language: 'Language',
+    textVersion: 'Text version',
+    view3d: '3D version',
+    skipToContent: 'Skip to content',
+    sections: 'Sections',
+    welcome: 'Welcome to my portfolio',
+    items: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+    present: 'Present',
+    doubleClickHint: 'Double-click a folder to see my work.',
+    headings: {
+      now: 'Now',
+      story: 'My story',
+      approach: 'Approach',
+      interests: 'Interests',
+      plans: 'Plans',
+      whatIDid: 'What I did',
+      skills: 'Skills',
+      highlights: 'Highlights',
+      details: 'Details',
+      tags: 'Tags',
+      certificates: 'Licenses & certifications',
+      honors: 'Honors & awards',
+      volunteering: 'Volunteering',
+      techStack: 'Tech stack',
+      whereUsed: 'Where I used them',
+      sayHi: 'Say hi',
+      activities: 'Activities and societies',
+      education: 'Education',
+      highSchool: 'High school',
+      subjects: 'Completed subjects',
+      experience: 'Experience',
+      projects: 'Projects',
+      achievements: 'Achievements & activities',
+      contact: 'Contact',
+      privacy: 'Privacy',
+      about: 'About me',
+    },
+    labels: { location: 'Location', status: 'Status', issued: 'Issued' },
+    files: {
+      portfolio: 'Portfolio',
+      about: 'About Me',
+      work: 'Work',
+      projects: 'Projects',
+      education: 'Education',
+      skills: 'Skills',
+      contact: 'Contact',
+      kbtu: 'KBTU',
+      highSchool: 'High School',
+      subjects: 'Subjects',
+      certificates: 'Certificates',
+      honors: 'Honors',
+      volunteering: 'Volunteering',
+      plans: 'Plans',
+    },
+    folderInfo: { work: 'Oct 2024 — now', projects: '2022 — 2026', education: 'Computer Science' },
+    enactusRolesNote: 'My Enactus roles are in the Work folder.',
+    contactIntro:
+      'I’m open to full-stack roles and interesting products: in Almaty, hybrid or remote. Write to me on LinkedIn or take a look at my code on GitHub.',
+    credits:
+      '3D model “Apple II Computer” by dark_igorek (CC BY 4.0) · “Metal Office Desk” by Ulan Cabanilla, Poly Haven (CC0) · Sounds: Freesound and Kenney (CC0) · Font: ChicagoFLF (public domain).',
+  },
 
-export const profile = {
-  name: 'Yerdos Yerentalov',
-  title: 'Full-Stack Web Developer',
-  location: 'Almaty, Kazakhstan',
-  status: 'Open to work · Almaty · Hybrid / Remote',
-
+  person: {
+    name: 'Yerdos Yerentalov',
+    title: 'Full-Stack Web Developer',
+    location: 'Almaty, Kazakhstan',
+    status: 'Open to work · Almaty · Hybrid / Remote',
+  },
+  intro:
+    'Hi, I’m Yerdos, a full-stack web developer and Computer Science student at KBTU in Almaty. I build web products with TypeScript, React and NestJS and lead the technical community at Enactus Kazakhstan.',
   about: [
     'I am a Full-Stack Developer focused on developing scalable and high-quality web applications.',
     'As the Head of Development at Enactus, I lead the technical community, organize mentoring and onboarding processes, and contribute to real-world projects with social impact, including participation in national social entrepreneurship competitions.',
   ],
-  // from my LinkedIn post (translated from Russian)
   story: [
     "I'm an aspiring entrepreneur, and my goal is to build products that make people's lives easier.",
     'For a long time I made the classic developer mistake: I believed that good architecture and clean code were enough to succeed.',
@@ -48,6 +101,8 @@ export const profile = {
     'Head of Development at Enactus Kazakhstan.',
     'Open to full-stack roles in Almaty, hybrid or remote.',
   ],
+  interests: [],
+  plans: [],
 
   experience: [
     {
@@ -111,7 +166,8 @@ export const profile = {
       did: ['Contributed to the development of digital solutions for social entrepreneurship projects.'],
       highlights: ['Enactus Kazakhstan National Expo 2025: certificate (Apr 2025).'],
     },
-  ] satisfies Entry[],
+  ],
+  jobFileNames: ['Dresscode', 'Impact Admissions', 'Enactus · Head', 'Enactus · Dev'],
 
   projects: [
     {
@@ -154,13 +210,10 @@ export const profile = {
       period: 'Oct 2022 — Mar 2023',
       role: 'Research project',
       summary: 'A system for managing IoT sensors for gas leak and fire alarm notifications.',
-      details: [
-        'Built on Arduino.',
-        'Manages IoT sensors and sends notifications about gas leaks and fire alarms.',
-      ],
+      details: ['Built on Arduino.', 'Manages IoT sensors and sends notifications about gas leaks and fire alarms.'],
       tags: ['Arduino', 'IoT'],
     },
-  ] satisfies Project[],
+  ],
 
   education: {
     school: 'Kazakh-British Technical University',
@@ -173,6 +226,8 @@ export const profile = {
       'Volunteer at Zhyly Zhurek KBTU.',
     ],
   },
+  highSchool: null,
+  subjects: [],
 
   certificates: [
     {
@@ -187,18 +242,12 @@ export const profile = {
       by: 'Enactus Kazakhstan',
       date: 'Jan 2026',
       text: 'Certificate of participation: Winter Business Acceleration Program in Leadership and Entrepreneurship Development, 72 academic hours, 11–16 January 2026, Almaty Region.',
-      skills: [] as string[],
+      skills: [],
     },
   ],
-
   honors: [
     { name: 'Almaty Marathon 2025', by: '', date: 'Sep 2025', text: 'Certificate.' },
-    {
-      name: 'Freshmen Orientation Week',
-      by: 'Kazakh-British Technical University',
-      date: 'Aug 2025',
-      text: 'Certificate.',
-    },
+    { name: 'Freshmen Orientation Week', by: 'Kazakh-British Technical University', date: 'Aug 2025', text: 'Certificate.' },
     {
       name: 'Enactus Kazakhstan National Expo 2025',
       by: 'Enactus Kazakhstan',
@@ -206,7 +255,6 @@ export const profile = {
       text: 'Certificate from the national expo of Enactus Kazakhstan.',
     },
   ],
-
   volunteering: [
     {
       role: 'Volunteer',
@@ -232,8 +280,6 @@ export const profile = {
     { group: 'ML / IoT', items: ['TensorFlow', 'Arduino'] },
     { group: 'Product', items: ['Product Management', 'Product Development', 'Mentoring'] },
   ],
-
-  // where each skill was used (LinkedIn skill endorsements / associations)
   skillsUsed: [
     { skill: 'Full-Stack Development', where: 'Impact Admissions · Terricon Valley · Enactus' },
     { skill: 'Front-End Development', where: 'React, Next.js' },
@@ -247,15 +293,12 @@ export const profile = {
   ],
 
   contacts: [
-    {
-      label: 'LinkedIn',
-      value: 'in/yerdos-yerentalov',
-      href: 'https://www.linkedin.com/in/yerdos-yerentalov-20875b370/',
-    },
-    {
-      label: 'GitHub',
-      value: 'github.com/Yerektus',
-      href: 'https://github.com/Yerektus',
-    },
+    { label: 'LinkedIn', value: 'in/yerdos-yerentalov', href: 'https://www.linkedin.com/in/yerdos-yerentalov-20875b370/' },
+    { label: 'GitHub', value: 'github.com/Yerektus', href: 'https://github.com/Yerektus' },
+  ],
+  privacy: [
+    'This site shows only what I chose to publish: my name, city, education, experience and public professional links. There is no phone number, home address, grades or documents.',
+    'The site has no forms, accounts, analytics or tracking. Your browser only remembers your language and sound choice (localStorage) so the site opens the same way next time.',
+    'The hosting provider may keep standard server logs. Logos belong to their organizations and are shown only to illustrate my own experience.',
   ],
 }

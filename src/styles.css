@@ -107,11 +107,81 @@ canvas {
 }
 
 
-/* sound on/off */
-.sound-toggle {
+/* top-right controls: language, text version, sound */
+.top-controls {
   position: absolute;
   top: 18px;
   right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-controls > * {
+  pointer-events: auto;
+}
+.pill,
+.lang-switch {
+  height: 36px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+.pill {
+  padding: 0 14px;
+  cursor: pointer;
+}
+.pill:hover {
+  background: #fff;
+}
+.lang-switch {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-switch button {
+  height: 30px;
+  padding: 0 10px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-switch button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.lang-switch button[aria-pressed='true'] {
+  background: #1d1d1f;
+  color: #fff;
+}
+.pill:focus-visible,
+.lang-switch button:focus-visible,
+.sound-toggle:focus-visible,
+.back:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* sound on/off */
+.sound-toggle {
+  position: relative;
   width: 36px;
   height: 36px;
   display: grid;

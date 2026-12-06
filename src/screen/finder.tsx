@@ -1,6 +1,7 @@
 // The "disk": portfolio content organised as Finder folders and files.
+// Built per language from the content dictionaries (src/content).
 import type { ReactNode } from 'react'
-import { profile, type Entry, type Project } from '../data/profile'
+import type { Content, Entry, Project } from '../content/types'
 import type { IconKind } from './icons'
 
 export type FolderNode = {
@@ -25,13 +26,14 @@ const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
 /* ------------------------------------------------------------------ */
 
 /** Organisation logos from LinkedIn, converted to 1-bit (public/img). */
-const LOGO = {
+export const LOGO = {
   terricon: { src: '/img/logo-terricon.png', alt: 'Terricon Valley logo' },
   impact: { src: '/img/logo-impact.png', alt: 'Impact Admissions logo' },
   enactus: { src: '/img/logo-enactus.png', alt: 'Enactus Kazakhstan logo' },
   kbtu: { src: '/img/logo-kbtu.png', alt: 'Kazakh-British Technical University logo' },
 }
-type Logo = (typeof LOGO)[keyof typeof LOGO]
+export type Logo = (typeof LOGO)[keyof typeof LOGO]
+export const JOB_LOGOS = [LOGO.terricon, LOGO.impact, LOGO.enactus, LOGO.enactus]
 
 /** Title block of a document, with an optional logo on the left. */
 function DocHead({ logo, title, lines }: { logo?: Logo; title: string; lines: string[] }) {
@@ -72,48 +74,6 @@ function Chips({ items }: { items: string[] }) {
 
 const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' · ')
 
-/* ------------------------------------------------------------------ */
-/* Documents                                                           */
-/* ------------------------------------------------------------------ */
-
-function JobDoc({ e, logo }: { e: Entry; logo?: Logo }) {
-  return (
-    <div className="doc">
-      <DocHead logo={logo} title={e.role} lines={[join(e.org, e.meta), join(e.period, e.duration)]} />
-      <hr />
-      <p className="lead">{e.summary}</p>
-      <h2>What I did</h2>
-      <Bullets items={e.did} />
-      {e.skills && e.skills.length > 0 && (
-        <>
-          <h2>Skills</h2>
-          <Chips items={e.skills} />
-        </>
-      )}
-      {e.highlights && (
-        <>
-          <h2>Highlights</h2>
-          <Bullets items={e.highlights} />
-        </>
-      )}
-    </div>
-  )
-}
-
-function ProjectDoc({ p, logo }: { p: Project; logo?: Logo }) {
-  return (
-    <div className="doc">
-      <DocHead logo={logo} title={p.name} lines={[p.role ?? '', p.period]} />
-      <hr />
-      <p className="lead">{p.summary}</p>
-      <h2>Details</h2>
-      <Bullets items={p.details} />
-      <h2>Tags</h2>
-      <Chips items={p.tags} />
-    </div>
-  )
-}
-
 function Record({ title, sub, children }: { title: string; sub: string; children?: ReactNode }) {
   return (
     <article className="record">
@@ -124,247 +84,345 @@ function Record({ title, sub, children }: { title: string; sub: string; children
   )
 }
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+/* ------------------------------------------------------------------ */
+/* Documents                                                           */
+/* ------------------------------------------------------------------ */
 
-// short file names for the icons
-const JOB_NAMES = ['Dresscode', 'Impact Admissions', 'Enactus · Head', 'Enactus · Dev']
-const JOB_LOGOS = [LOGO.terricon, LOGO.impact, LOGO.enactus, LOGO.enactus]
-const PROJECT_LOGOS: Record<string, Logo> = { Dresscode: LOGO.terricon }
+function JobDoc({ c, e, logo }: { c: Content; e: Entry; logo?: Logo }) {
+  const h = c.ui.headings
+  return (
+    <div className="doc">
+      <DocHead logo={logo} title={e.role} lines={[join(e.org, e.meta), join(e.period, e.duration)]} />
+      <hr />
+      <p className="lead">{e.summary}</p>
+      <h2>{h.whatIDid}</h2>
+      <Bullets items={e.did} />
+      {e.skills && e.skills.length > 0 && (
+        <>
+          <h2>{h.skills}</h2>
+          <Chips items={e.skills} />
+        </>
+      )}
+      {e.highlights && (
+        <>
+          <h2>{h.highlights}</h2>
+          <Bullets items={e.highlights} />
+        </>
+      )}
+    </div>
+  )
+}
 
-const jobs = profile.experience.map((e, i) => [`job-${i}`, e, JOB_NAMES[i] ?? e.org] as const)
-const projects = profile.projects.map((p) => [`project-${slug(p.name)}`, p] as const)
+function ProjectDoc({ c, p, logo }: { c: Content; p: Project; logo?: Logo }) {
+  const h = c.ui.headings
+  return (
+    <div className="doc">
+      <DocHead logo={logo} title={p.name} lines={[p.role ?? '', p.period]} />
+      <hr />
+      <p className="lead">{p.summary}</p>
+      <h2>{h.details}</h2>
+      <Bullets items={p.details} />
+      <h2>{h.tags}</h2>
+      <Chips items={p.tags} />
+    </div>
+  )
+}
 
 /* ------------------------------------------------------------------ */
 /* The disk                                                            */
 /* ------------------------------------------------------------------ */
 
-export const FS: Record<string, FsNode> = {
-  hd: {
-    kind: 'folder',
-    name: 'Portfolio',
-    icon: 'disk',
-    info: ['6 items', profile.location, ''],
-    children: ['about', 'work', 'projects', 'education', 'skills', 'contact'],
-  },
+const cache = new Map<Content, Record<string, FsNode>>()
 
-  about: {
-    kind: 'doc',
-    name: 'About Me',
-    icon: 'person',
-    body: () => (
-      <div className="doc">
-        {/* LinkedIn profile photo, Atkinson-dithered to 1 bit */}
-        <img
-          className="portrait"
-          src="/img/portrait.png"
-          alt={`Portrait of ${profile.name}`}
-          width={220}
-          height={272}
-          draggable={false}
-        />
-        <h1>{profile.name}</h1>
-        <p className="doc-sub">{profile.title}</p>
-        <p className="doc-sub">{profile.location}</p>
-        <p className="doc-sub">● {profile.status}</p>
-        <hr />
-        {profile.about.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-        <h2 className="clear">Now</h2>
-        <Bullets items={profile.now} />
-        <h2>My story</h2>
-        {profile.story.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-        <h2>Approach</h2>
-        <p className="quote">{profile.approach}</p>
-        <p className="doc-hint">Double-click a folder to see my work.</p>
-      </div>
-    ),
-  },
+/** File system for one language. Node ids are the same in every language. */
+export function makeFS(c: Content): Record<string, FsNode> {
+  const hit = cache.get(c)
+  if (hit) return hit
+  const { ui } = c
+  const h = ui.headings
+  const f = ui.files
 
-  work: {
-    kind: 'folder',
-    name: 'Work',
-    icon: 'folder',
-    info: [`${jobs.length} items`, 'Oct 2024 — now', 'Full-Stack'],
-    children: jobs.map(([id]) => id),
-  },
-  ...Object.fromEntries(
-    jobs.map(([id, e, name], i) => [
-      id,
-      { kind: 'doc', name, icon: 'doc', body: () => <JobDoc e={e} logo={JOB_LOGOS[i]} /> } satisfies DocNode,
-    ]),
-  ),
+  const jobs = c.experience.map((e, i) => [`job-${i}`, e, c.jobFileNames[i] ?? e.org] as const)
+  const projects = c.projects.map((p, i) => [`project-${i}`, p] as const)
+  const eduChildren = [
+    'kbtu',
+    ...(c.highSchool ? ['high-school'] : []),
+    ...(c.subjects.length ? ['subjects'] : []),
+    'certificates',
+    'honors',
+    'volunteering',
+  ]
 
-  projects: {
-    kind: 'folder',
-    name: 'Projects',
-    icon: 'folder',
-    info: [`${projects.length} items`, '2022 — 2026', 'Research & products'],
-    children: projects.map(([id]) => id),
-  },
-  ...Object.fromEntries(
-    projects.map(([id, p]) => [
-      id,
-      {
-        kind: 'doc',
-        name: p.name,
-        icon: 'doc',
-        body: () => <ProjectDoc p={p} logo={PROJECT_LOGOS[p.name]} />,
-      } satisfies DocNode,
-    ]),
-  ),
+  const fs: Record<string, FsNode> = {
+    hd: {
+      kind: 'folder',
+      name: f.portfolio,
+      icon: 'disk',
+      info: [ui.items(6), c.person.location, ''],
+      children: ['about', 'work', 'projects', 'education', 'skills', 'contact'],
+    },
 
-  education: {
-    kind: 'folder',
-    name: 'Education',
-    icon: 'folder',
-    info: ['4 items', 'KBTU', "Computer Science '28"],
-    children: ['kbtu', 'certificates', 'honors', 'volunteering'],
-  },
-  kbtu: {
-    kind: 'doc',
-    name: 'KBTU',
-    icon: 'doc',
-    body: () => (
-      <div className="doc">
-        <DocHead
-          logo={LOGO.kbtu}
-          title={profile.education.school}
-          lines={[profile.education.degree, profile.education.period]}
-        />
-        <hr />
-        <Bullets items={profile.education.details} />
-        <h2>Activities and societies</h2>
-        <p>{profile.education.activities}</p>
-      </div>
-    ),
-  },
-  certificates: {
-    kind: 'doc',
-    name: 'Certificates',
-    icon: 'doc',
-    body: () => (
-      <div className="doc">
-        <h1>Licenses & certifications</h1>
-        <hr />
-        {profile.certificates.map((c) => (
-          <Record key={c.name} title={c.name} sub={join(c.by, `Issued ${c.date}`)}>
-            <p>{c.text}</p>
-            {c.skills.length > 0 && <Chips items={c.skills} />}
-          </Record>
-        ))}
-      </div>
-    ),
-  },
-  honors: {
-    kind: 'doc',
-    name: 'Honors',
-    icon: 'doc',
-    body: () => (
-      <div className="doc">
-        <h1>Honors & awards</h1>
-        <hr />
-        {profile.honors.map((h) => (
-          <Record key={h.name} title={h.name} sub={join(h.by, h.date)}>
-            <p>{h.text}</p>
-          </Record>
-        ))}
-      </div>
-    ),
-  },
-  volunteering: {
-    kind: 'doc',
-    name: 'Volunteering',
-    icon: 'doc',
-    body: () => (
-      <div className="doc">
-        <h1>Volunteering</h1>
-        <hr />
-        {profile.volunteering.map((v) => (
-          <Record key={v.org} title={`${v.role}, ${v.org}`} sub={join(v.period, v.duration)}>
-            <p>{v.text}</p>
-          </Record>
-        ))}
-        <p className="doc-sub">My Enactus roles are in the Work folder.</p>
-      </div>
-    ),
-  },
+    about: {
+      kind: 'doc',
+      name: f.about,
+      icon: 'person',
+      body: () => (
+        <div className="doc">
+          {/* LinkedIn profile photo, Atkinson-dithered to 1 bit */}
+          <img
+            className="portrait"
+            src="/img/portrait.png"
+            alt={c.person.name}
+            width={220}
+            height={272}
+            draggable={false}
+          />
+          <h1>{c.person.name}</h1>
+          <p className="doc-sub">{c.person.title}</p>
+          <p className="doc-sub">{c.person.location}</p>
+          <p className="doc-sub">● {c.person.status}</p>
+          <hr />
+          {c.about.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <h2 className="clear">{h.now}</h2>
+          <Bullets items={c.now} />
+          {c.plans.length > 0 && (
+            <>
+              <h2>{h.plans}</h2>
+              <Bullets items={c.plans} />
+            </>
+          )}
+          {c.interests.length > 0 && (
+            <>
+              <h2>{h.interests}</h2>
+              <Bullets items={c.interests} />
+            </>
+          )}
+          <h2>{h.story}</h2>
+          {c.story.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <h2>{h.approach}</h2>
+          <p className="quote">{c.approach}</p>
+          <p className="doc-hint">{ui.doubleClickHint}</p>
+        </div>
+      ),
+    },
 
-  skills: {
-    kind: 'doc',
-    name: 'Skills',
-    icon: 'tools',
-    body: () => (
-      <div className="doc">
-        <h1>Skills</h1>
-        <hr />
-        <h2>Tech stack</h2>
-        <table className="kv">
-          <tbody>
-            {profile.skills.map((s) => (
-              <tr key={s.group}>
-                <th>{s.group}</th>
-                <td>
-                  <Chips items={s.items} />
-                </td>
+    work: {
+      kind: 'folder',
+      name: f.work,
+      icon: 'folder',
+      info: [ui.items(jobs.length), ui.folderInfo.work, 'Full-Stack'],
+      children: jobs.map(([id]) => id),
+    },
+    ...Object.fromEntries(
+      jobs.map(([id, e, name], i) => [
+        id,
+        { kind: 'doc', name, icon: 'doc', body: () => <JobDoc c={c} e={e} logo={JOB_LOGOS[i]} /> } satisfies DocNode,
+      ]),
+    ),
+
+    projects: {
+      kind: 'folder',
+      name: f.projects,
+      icon: 'folder',
+      info: [ui.items(projects.length), ui.folderInfo.projects, ''],
+      children: projects.map(([id]) => id),
+    },
+    ...Object.fromEntries(
+      projects.map(([id, p], i) => [
+        id,
+        {
+          kind: 'doc',
+          name: p.name,
+          icon: 'doc',
+          body: () => <ProjectDoc c={c} p={p} logo={i === 0 ? LOGO.terricon : undefined} />,
+        } satisfies DocNode,
+      ]),
+    ),
+
+    education: {
+      kind: 'folder',
+      name: f.education,
+      icon: 'folder',
+      info: [ui.items(eduChildren.length), f.kbtu, ui.folderInfo.education],
+      children: eduChildren,
+    },
+    kbtu: {
+      kind: 'doc',
+      name: f.kbtu,
+      icon: 'doc',
+      body: () => (
+        <div className="doc">
+          <DocHead logo={LOGO.kbtu} title={c.education.school} lines={[c.education.degree, c.education.period]} />
+          <hr />
+          <Bullets items={c.education.details} />
+          <h2>{h.activities}</h2>
+          <p>{c.education.activities}</p>
+        </div>
+      ),
+    },
+    'high-school': {
+      kind: 'doc',
+      name: f.highSchool,
+      icon: 'doc',
+      body: () =>
+        c.highSchool && (
+          <div className="doc">
+            <DocHead title={c.highSchool.name} lines={[c.highSchool.period]} />
+            <hr />
+            <p>{c.highSchool.text}</p>
+          </div>
+        ),
+    },
+    subjects: {
+      kind: 'doc',
+      name: f.subjects,
+      icon: 'doc',
+      body: () => (
+        <div className="doc">
+          <h1>{h.subjects}</h1>
+          <hr />
+          {c.subjects.map((s) => (
+            <Record key={s.name} title={s.name} sub="">
+              <p>{s.text}</p>
+            </Record>
+          ))}
+        </div>
+      ),
+    },
+    certificates: {
+      kind: 'doc',
+      name: f.certificates,
+      icon: 'doc',
+      body: () => (
+        <div className="doc">
+          <h1>{h.certificates}</h1>
+          <hr />
+          {c.certificates.map((x) => (
+            <Record key={x.name} title={x.name} sub={join(x.by, `${ui.labels.issued} ${x.date}`)}>
+              <p>{x.text}</p>
+              {x.skills.length > 0 && <Chips items={x.skills} />}
+            </Record>
+          ))}
+        </div>
+      ),
+    },
+    honors: {
+      kind: 'doc',
+      name: f.honors,
+      icon: 'doc',
+      body: () => (
+        <div className="doc">
+          <h1>{h.honors}</h1>
+          <hr />
+          {c.honors.map((x) => (
+            <Record key={x.name} title={x.name} sub={join(x.by, x.date)}>
+              <p>{x.text}</p>
+            </Record>
+          ))}
+        </div>
+      ),
+    },
+    volunteering: {
+      kind: 'doc',
+      name: f.volunteering,
+      icon: 'doc',
+      body: () => (
+        <div className="doc">
+          <h1>{h.volunteering}</h1>
+          <hr />
+          {c.volunteering.map((v) => (
+            <Record key={v.org} title={`${v.role}, ${v.org}`} sub={join(v.period, v.duration)}>
+              <p>{v.text}</p>
+            </Record>
+          ))}
+          <p className="doc-sub">{ui.enactusRolesNote}</p>
+        </div>
+      ),
+    },
+
+    skills: {
+      kind: 'doc',
+      name: f.skills,
+      icon: 'tools',
+      body: () => (
+        <div className="doc">
+          <h1>{h.skills}</h1>
+          <hr />
+          <h2>{h.techStack}</h2>
+          <table className="kv">
+            <tbody>
+              {c.skills.map((s) => (
+                <tr key={s.group}>
+                  <th>{s.group}</th>
+                  <td>
+                    <Chips items={s.items} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h2>{h.whereUsed}</h2>
+          <table className="tbl">
+            <tbody>
+              {c.skillsUsed.map((s) => (
+                <tr key={s.skill}>
+                  <td>{s.skill}</td>
+                  <td>{s.where}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ),
+    },
+
+    contact: {
+      kind: 'doc',
+      name: f.contact,
+      icon: 'mail',
+      body: () => (
+        <div className="doc">
+          <h1>{h.sayHi}</h1>
+          <p>{ui.contactIntro}</p>
+          <table className="kv">
+            <tbody>
+              {c.contacts.map((x) => (
+                <tr key={x.label}>
+                  <th>{x.label}</th>
+                  <td>
+                    <a href={x.href} target="_blank" rel="noreferrer" onClick={stop}>
+                      {x.value}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th>{ui.labels.location}</th>
+                <td>{c.person.location}</td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <h2>Where I used them</h2>
-        <table className="tbl">
-          <tbody>
-            {profile.skillsUsed.map((s) => (
-              <tr key={s.skill}>
-                <td>{s.skill}</td>
-                <td>{s.where}</td>
+              <tr>
+                <th>{ui.labels.status}</th>
+                <td>{c.person.status}</td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    ),
-  },
-
-  contact: {
-    kind: 'doc',
-    name: 'Contact',
-    icon: 'mail',
-    body: () => (
-      <div className="doc">
-        <h1>Say hi</h1>
-        <p>
-          I’m open to full-stack roles and interesting products: in Almaty, hybrid or remote. Write to me
-          on LinkedIn or take a look at my code on GitHub.
-        </p>
-        <table className="kv">
-          <tbody>
-            {profile.contacts.map((c) => (
-              <tr key={c.label}>
-                <th>{c.label}</th>
-                <td>
-                  <a href={c.href} target="_blank" rel="noreferrer" onClick={stop}>
-                    {c.value}
-                  </a>
-                </td>
-              </tr>
-            ))}
-            <tr>
-              <th>Location</th>
-              <td>{profile.location}</td>
-            </tr>
-            <tr>
-              <th>Status</th>
-              <td>{profile.status}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    ),
-  },
+            </tbody>
+          </table>
+          <h2>{h.privacy}</h2>
+          {c.privacy.map((p) => (
+            <p key={p} className="small">
+              {p}
+            </p>
+          ))}
+        </div>
+      ),
+    },
+  }
+  cache.set(c, fs)
+  return fs
 }
 
-/** Keyboard shortcuts 1–6 open these. */
-export const SHORTCUTS = (FS.hd as FolderNode).children
+/** Keyboard shortcuts 1–6 open these (same ids in every language). */
+export const SHORTCUTS = ['about', 'work', 'projects', 'education', 'skills', 'contact']

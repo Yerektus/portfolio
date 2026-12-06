@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:content": "node scripts/check-content.mjs",
+    "check": "npm run typecheck && npm run check:content && npm run build"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

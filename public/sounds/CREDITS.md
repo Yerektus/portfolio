@@ -11,4 +11,3 @@ Trimmed, level-normalised and re-encoded to mono MP3.
 | key.mp3     | "typewriter.wav" by BMacZero — https://freesound.org/people/BMacZero/sounds/160678/ |
 | click.mp3   | click_002.ogg, "Interface Sounds" by Kenney — https://kenney.nl/assets/interface-sounds |
 | hover.mp3   | tick_001.ogg, "Interface Sounds" by Kenney — https://kenney.nl/assets/interface-sounds |
-| beep.mp3    | bong_001.ogg, "Interface Sounds" by Kenney — https://kenney.nl/assets/interface-sounds |

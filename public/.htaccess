@@ -1,0 +1,36 @@
+# InfinityFree (Apache) settings for the static build.
+
+AddDefaultCharset UTF-8
+
+# Always use HTTPS (the X-Forwarded-Proto check avoids a redirect loop
+# behind the host's proxy).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Correct types for the 3D models, fonts and sounds
+AddType model/gltf-binary .glb
+AddType font/woff .woff
+AddType audio/mpeg .mp3
+
+# Unknown paths fall back to the site (single-page app)
+ErrorDocument 404 /index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Cache hashed build assets and media for a long time
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType model/gltf-binary "access plus 1 month"
+  ExpiresByType audio/mpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

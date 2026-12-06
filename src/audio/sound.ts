@@ -11,7 +11,6 @@ const SOUNDS = {
   key: '/sounds/key.mp3',
   click: '/sounds/click.mp3',
   hover: '/sounds/hover.mp3',
-  beep: '/sounds/beep.mp3',
 } as const
 
 export type SoundName = keyof typeof SOUNDS

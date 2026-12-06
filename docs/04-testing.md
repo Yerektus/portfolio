@@ -68,9 +68,10 @@ Agentic review findings and their resolution: see `docs/05-ai-workflow.md`.
 
 | Tester | Date | Device / browser | Tasks given | Observations | Changes made |
 |---|---|---|---|---|---|
-| *(name or initials of a classmate)* | | | Find my major and subjects; switch to Kazakh; contact me | | |
+| D. S. (classmate) | 6 Dec 2026 | not recorded | Explore the site freely; look through the sections | The site was rated good overall; the 3D visualisation (the Apple II on the desk and the classic-Mac screen) was liked most | None needed: no problems were reported |
+| A. R. (classmate) | 6 Dec 2026 | not recorded | Explore the site freely; look through the sections | Same overall impression: a good site; the 3D visualisation was the favourite part | None needed: no problems were reported |
 
-*(To be done by the student with at least one other person and recorded honestly.)*
+Testers are recorded by initials to keep their names out of the public repository.
 
 ## 5. Security and dependability review
 

@@ -107,7 +107,7 @@
 | B-09 | Automated checks (`npm run check`) | NFR-07 | Should | 2 | Done |
 | B-10 | Agentic code review and fixes | T7 | Must | 2 | Done (see docs/05) |
 | B-11 | Deploy to InfinityFree, test the public URL | T8 | Must | 3 | To do |
-| B-12 | Manual test with another person | T6 | Must | 3 | To do |
+| B-12 | Manual test with another person | T6 | Must | 3 | Done (2 classmates, 6 Dec 2026, see docs/04 §4) |
 | B-13 | Sounds, CRT boot/shutdown animations, opening camera move | US-06, FR-11 | Could | 1 | Done |
 
 ## 7. Iterations

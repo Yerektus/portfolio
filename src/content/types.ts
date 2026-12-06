@@ -37,8 +37,8 @@ export type Content = {
     language: string
     textVersion: string
     view3d: string
-    /** Switch at the bottom: Human = text version, Machine = 3D computer. */
-    versionSwitch: { label: string; human: string; machine: string }
+    /** Switch at the bottom between the 3D computer and the 2D (text) version. */
+    versionSwitch: { label: string; view3d: string; view2d: string }
     skipToContent: string
     sections: string
     welcome: string

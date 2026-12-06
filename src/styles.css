@@ -284,7 +284,7 @@ canvas {
   }
 }
 
-/* ---------- Human / Machine switch (bottom centre) ----------
+/* ---------- 3D / 2D switch (bottom centre) ----------
    All controls share the text version's look: dark glass, thin border, Inter. */
 .version-switch {
   position: fixed;

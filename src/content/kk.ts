@@ -18,7 +18,7 @@ export const kk: Content = {
     language: 'Тіл',
     textVersion: 'Мәтіндік нұсқа',
     view3d: '3D нұсқа',
-    versionSwitch: { label: 'Нұсқа', human: 'Адам', machine: 'Машина' },
+    versionSwitch: { label: 'Нұсқа', view3d: '3D', view2d: '2D' },
     skipToContent: 'Мазмұнға өту',
     sections: 'Бөлімдер',
     welcome: 'Портфолиоыма қош келдіңіз',

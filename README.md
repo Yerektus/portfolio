@@ -5,7 +5,7 @@ documented vibe-coding workflow with **Claude Code**.
 
 On a desktop the visitor sees a 3D Apple II on a desk; clicking it zooms into
 the monitor, which boots into a classic-Mac Finder with the portfolio. Phones,
-browsers without WebGL and anyone who chooses "Human" in the switch at the bottom get a dark,
+browsers without WebGL and anyone who chooses "2D" in the 3D / 2D switch at the bottom get a dark,
 editorial one-page version (large serif headings, floating section navigation,
 colour images) with the same content. Everything is available in **Kazakh,
 Russian and English**.

@@ -26,7 +26,7 @@ export const ru: Content = {
     language: 'Язык',
     textVersion: 'Текстовая версия',
     view3d: '3D-версия',
-    versionSwitch: { label: 'Версия', human: 'Человек', machine: 'Машина' },
+    versionSwitch: { label: 'Версия', view3d: '3D', view2d: '2D' },
     skipToContent: 'Перейти к содержимому',
     sections: 'Разделы',
     welcome: 'Добро пожаловать в моё портфолио',

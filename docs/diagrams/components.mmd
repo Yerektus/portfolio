@@ -1,0 +1,23 @@
+%% Component diagram (TypeScript modules)
+flowchart LR
+  subgraph Content["Content layer"]
+    Types["content/types.ts<br/>Content type"]
+    EN["content/en.ts"] --> Types
+    RU["content/ru.ts"] --> Types
+    KK["content/kk.ts"] --> Types
+  end
+  I18n["i18n.ts<br/>useLang · useContent · setLang"] --> EN & RU & KK
+  App["App.tsx<br/>view switch, lang/title/meta"] --> I18n
+  App --> Lang["LangSwitch.tsx"]
+  App --> Text["text/TextSite.tsx<br/>semantic HTML"]
+  App -. lazy .-> Stage["Stage3D.tsx<br/>Canvas + Loader"]
+  Stage --> Scene["scene/Scene.tsx<br/>lights, desk, camera rig"]
+  Scene --> Computer["scene/Computer.tsx<br/>model, glass shader, outline, remap"]
+  Computer --> Mac["screen/MacScreen.tsx<br/>boot, windows, pointer remap"]
+  Mac --> Finder["screen/finder.tsx<br/>makeFS(content)"]
+  Mac --> Warp["screen/crtWarp.ts<br/>warp map sampler"]
+  Finder --> I18n
+  Text --> I18n
+  Mac --> Sound["audio/sound.ts<br/>Web Audio"]
+  App --> Sound
+  Text --> Finder

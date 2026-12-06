@@ -100,12 +100,13 @@ export function TextSite({ onShow3D }: { onShow3D: () => void }) {
         </ul>
       </nav>
 
-      <main id="content" className="t-main">
+      <main id="content" className="t-main" tabIndex={-1}>
+        <h1 className="t-sr-only">{c.meta.title}</h1>
         <Window id="about" title={h.about}>
           <div className="t-hero">
             <img className="t-portrait" src="/img/portrait.png" alt={c.person.name} width={220} height={272} />
             <div>
-              <h1>{c.person.name}</h1>
+              <p className="t-name">{c.person.name}</p>
               <p className="t-sub">{c.person.title}</p>
               <p className="t-sub">{c.person.location}</p>
               <p className="t-sub">● {c.person.status}</p>

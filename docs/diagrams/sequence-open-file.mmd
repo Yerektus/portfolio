@@ -1,0 +1,32 @@
+%% Sequence: a desktop visitor opens a file on the 3D computer
+sequenceDiagram
+  actor V as Visitor
+  participant App as App (React)
+  participant I18n as i18n store
+  participant Scene as 3D Scene (R3F)
+  participant Screen as MacScreen (DOM behind canvas)
+  participant Sound as SoundBank
+
+  V->>App: open https://…/?lang=kk
+  App->>I18n: detect(): URL → localStorage → browser
+  I18n-->>App: kk content
+  App->>App: set <html lang="kk">, title, meta
+  App->>Scene: lazy-load Stage3D, camera intro
+  V->>Scene: hover computer
+  Scene-->>V: silhouette outline + hover sound
+  V->>Screen: click screen
+  Screen->>App: onActivate()
+  App->>Scene: focused = true (camera zooms in)
+  App->>Sound: play crtOn
+  Screen->>Sound: chime, disk
+  Screen-->>V: boot → Finder "Портфолио"
+  V->>Screen: double-click "Білім" (at a warped position)
+  Screen->>Scene: remap(clientX, clientY)
+  Scene-->>Screen: unwarped DOM point (warp map lookup)
+  Screen->>Screen: dispatch dblclick to the real icon, open window
+  V->>App: press "РУС"
+  App->>I18n: setLang("ru")
+  I18n-->>Screen: re-render the same windows in Russian
+  V->>App: Esc
+  App->>Scene: focused = false (camera returns)
+  Screen-->>V: CRT shuts down

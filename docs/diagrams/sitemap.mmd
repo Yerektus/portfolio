@@ -1,0 +1,22 @@
+%% Sitemap — the same content in both views and three languages
+flowchart TD
+  Site["yerdos site (?lang=kk|ru|en)"] --> V3D["3D view (?view=3d)"]
+  Site --> VT["Text version (?view=text) — default on phones"]
+
+  V3D --> Desk["Desk + Apple II (overview)"]
+  Desk -->|click| Boot["Boot: chime → welcome"]
+  Boot --> Finder["Finder window 'Portfolio'"]
+  Finder --> About["About Me"]
+  Finder --> Work["Work/"] --> Jobs["Dresscode · Impact Admissions · Enactus Head · Enactus Dev"]
+  Finder --> Projects["Projects/"] --> Proj["Dresscode · Patent Service · RoadVisionAI · Prometheus"]
+  Finder --> Edu["Education/"] --> EduFiles["KBTU · High School · Subjects · Certificates · Honors · Volunteering"]
+  Finder --> Skills["Skills"]
+  Finder --> Contact["Contact + Privacy"]
+
+  VT --> TAbout["#about"]
+  VT --> TEdu["#education"]
+  VT --> TExp["#experience"]
+  VT --> TProj["#projects"]
+  VT --> TAch["#achievements"]
+  VT --> TSkills["#skills"]
+  VT --> TContact["#contact + privacy"]

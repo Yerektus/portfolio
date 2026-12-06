@@ -41,6 +41,21 @@ html:has(.t-site) #root {
 .t-skip:focus {
   top: 8px;
 }
+/* beats `.t-site a { color: #000 }` — otherwise black text on black */
+.t-site .t-skip {
+  color: #fff;
+}
+.t-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.t-main:focus {
+  outline: none;
+}
 
 /* menu bar */
 .t-menubar {
@@ -181,7 +196,8 @@ html:has(.t-site) #root {
   margin-top: 0;
 }
 
-.t-site h1 {
+.t-site h1,
+.t-name {
   margin: 0 0 4px;
   font-family: var(--t-head);
   font-size: 30px;
@@ -327,7 +343,8 @@ html:has(.t-site) #root {
   .t-win-body {
     padding: 14px 14px 16px;
   }
-  .t-site h1 {
+  .t-site h1,
+  .t-name {
     font-size: 24px;
   }
   .t-dl > div {

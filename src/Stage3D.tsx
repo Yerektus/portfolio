@@ -20,6 +20,15 @@ export default function Stage3D({ focused, onFocus, onMiss, onFail }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   // sounds are only needed (and downloaded) for the 3D view
   useEffect(() => sound.init(), [])
+  // R3F disposes the renderer on unmount, which also fires 'webglcontextlost';
+  // only a loss while the scene is still mounted is a real failure.
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
   return (
     <>
       <div className="stage" ref={stageRef}>
@@ -30,7 +39,15 @@ export default function Stage3D({ focused, onFocus, onMiss, onFail }: Props) {
           gl={{ stencil: true }}
           camera={{ fov: CAMERA_FOV, near: 0.01, far: 20, position: INTRO_START.toArray() }}
           onPointerMissed={onMiss}
-          onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', onFail, { once: true })}
+          onCreated={({ gl }) =>
+            gl.domElement.addEventListener(
+              'webglcontextlost',
+              () => {
+                if (mounted.current) onFail()
+              },
+              { once: true },
+            )
+          }
           aria-hidden
         >
           <Suspense fallback={null}>

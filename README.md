@@ -49,6 +49,7 @@ tools/crt-warp/   generator for the CRT distortion map
 
 - `?lang=kk|ru|en` — language (also remembered in `localStorage`)
 - `?view=3d|text` — force a version (phones default to `text`)
+- `?mode=machine` — the whole portfolio as plain Markdown (the "Machine" option of the switch at the bottom)
 
 ## Deployment (InfinityFree)
 

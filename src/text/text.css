@@ -510,7 +510,7 @@ html[data-view='text'] #root {
   position: relative;
   overflow: hidden;
   margin-top: 80px;
-  padding: 160px 32px 40px;
+  padding: 160px 32px 96px; /* room for the Human / Machine switch */
   text-align: center;
   color: #cfcfcf;
   font-size: 14px;

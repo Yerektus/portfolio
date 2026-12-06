@@ -6,6 +6,8 @@ Editable diagram sources (Mermaid): `docs/diagrams/sitemap.mmd`, `sequence-open-
 
 After the first review the owner chose a different look for the main site: inspired by the layout of thibaut.cool — black background, large serif display headings (EB Garamond, SIL OFL), Inter for body text, a floating section navigation with a green dot on the current section (IntersectionObserver), soft colour glows behind images, white and outlined buttons with arrows. Images are standard colour images (portrait, organisation logos; the KBTU logo is the official file from kbtu.edu.kz). Projects have no decorative icons. The classic-Mac 1-bit style belongs only to the 3D view. The 3D view stays the desktop default (the owner briefly tried the text version as the default and then asked to bring the 3D computer back).
 
+**Human / Machine switch.** A fixed switch at the bottom centre of every view (monospace, dark olive box, radio buttons). *Human* shows the normal site (3D or text version); *Machine* shows the whole portfolio as plain Markdown in the current language (`src/machine/markdown.ts`, generated from the same content files) with a "Copy Markdown" button — convenient for AI agents, parsers and recruiters who paste profiles into tools. URL: `?mode=machine`.
+
 ## 1. Sitemap
 
 See `diagrams/sitemap.mmd`. One content tree, two views:

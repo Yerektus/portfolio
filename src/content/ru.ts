@@ -26,6 +26,7 @@ export const ru: Content = {
     language: 'Язык',
     textVersion: 'Текстовая версия',
     view3d: '3D-версия',
+    audience: { label: 'Версия для', human: 'Человек', machine: 'Машина', copy: 'Копировать Markdown', copied: 'Скопировано' },
     skipToContent: 'Перейти к содержимому',
     sections: 'Разделы',
     welcome: 'Добро пожаловать в моё портфолио',

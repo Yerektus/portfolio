@@ -407,6 +407,13 @@ html[data-view='text'] #root {
 .t-list li:last-child {
   border-bottom: 1px solid var(--line);
 }
+/* two lists in a row (what I did + highlights) read as one */
+.t-list + .t-list {
+  margin-top: -18px;
+}
+.t-list + .t-list li:first-child {
+  border-top: 0;
+}
 
 .t-chips {
   display: flex;

@@ -26,7 +26,7 @@ const Meta = ({ lines }: { lines: (string | undefined)[] }) => (
 /** Colour logos (public/img); `org` builds the translated alt text. */
 const LOGOS = {
   terricon: { src: '/img/logo-terricon-color.png', org: 'Terricon Valley', glow: 'violet' },
-  impact: { src: '/img/logo-impact-color.png', org: 'Impact Admissions', glow: 'orange' },
+  impact: { src: '/img/logo-impact-color.svg', org: 'Impact Admissions', glow: 'orange' },
   enactus: { src: '/img/logo-enactus-color.png', org: 'Enactus Kazakhstan', glow: 'yellow' },
   kbtu: { src: '/img/logo-kbtu-color.png', org: 'KBTU', glow: 'blue' },
 } as const

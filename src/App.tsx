@@ -26,13 +26,11 @@ function isHandheld() {
   return touchOnly || Math.min(window.screen.width, window.screen.height) < 768
 }
 
-/**
- * The text site is the default. The 3D view is parked for now and only opens
- * with ?view=3d on a desktop browser with WebGL.
- */
+/** ?view= in the URL wins; otherwise phones, small windows and browsers without WebGL get the text version. */
 function initialView(): View {
   const v = new URLSearchParams(window.location.search).get('view')
-  return v === '3d' && !isHandheld() && hasWebGL() ? '3d' : 'text'
+  if (v === '3d' || v === 'text') return v
+  return isHandheld() || window.innerWidth < 768 || !hasWebGL() ? 'text' : '3d'
 }
 
 /** If anything in the 3D chunk fails (chunk 404, WebGL error, model error), fall back to the text version. */
@@ -75,7 +73,7 @@ export default function App() {
   }, [lang, c])
 
   return view === 'text' ? (
-    <TextSite />
+    <TextSite onShow3D={() => setView('3d')} />
   ) : (
     <Experience3D onShowText={() => setView('text')} />
   )

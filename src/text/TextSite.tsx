@@ -20,7 +20,6 @@ const LOGOS = {
 } as const
 type Logo = (typeof LOGOS)[keyof typeof LOGOS]
 const JOB_LOGOS: Logo[] = [LOGOS.terricon, LOGOS.impact, LOGOS.enactus, LOGOS.enactus]
-const PROJECT_GLOWS = ['violet', 'teal', 'blue', 'orange']
 
 const SECTIONS = ['home', 'about', 'experience', 'projects', 'education', 'achievements', 'skills', 'contact'] as const
 type SectionId = (typeof SECTIONS)[number]
@@ -69,13 +68,13 @@ function Entry({
   meta,
   children,
 }: {
-  media: ReactNode
+  media?: ReactNode
   title: string
   meta: string
   children?: ReactNode
 }) {
   return (
-    <article className="t-entry">
+    <article className={media ? 't-entry' : 't-entry t-entry--plain'}>
       {media}
       <div className="t-entry-body">
         <h3>{title}</h3>
@@ -108,7 +107,7 @@ const Arrow = () => (
   </svg>
 )
 
-export function TextSite() {
+export function TextSite({ onShow3D }: { onShow3D: () => void }) {
   const c = useContent()
   const h = c.ui.headings
   const active = useActiveSection()
@@ -150,6 +149,9 @@ export function TextSite() {
       </nav>
 
       <div className="t-lang-wrap">
+        <button type="button" className="t-3d" onClick={onShow3D}>
+          {c.ui.view3d}
+        </button>
         <LangSwitch className="t-lang" />
       </div>
 
@@ -223,16 +225,9 @@ export function TextSite() {
         </Section>
 
         <Section id="projects" title={h.projects}>
-          {c.projects.map((p, i) => (
+          {c.projects.map((p) => (
             <Entry
               key={p.name}
-              media={
-                <Media glow={PROJECT_GLOWS[i % PROJECT_GLOWS.length]}>
-                  <span className="t-initial" aria-hidden>
-                    {p.name[0]}
-                  </span>
-                </Media>
-              }
               title={p.name}
               meta={join(p.role, p.period)}
             >
@@ -260,13 +255,6 @@ export function TextSite() {
           </Entry>
           {c.highSchool && (
             <Entry
-              media={
-                <Media glow="teal">
-                  <span className="t-initial" aria-hidden>
-                    {c.highSchool.name[0]}
-                  </span>
-                </Media>
-              }
               title={c.highSchool.name}
               meta={join(h.highSchool, c.highSchool.period)}
             >

@@ -123,6 +123,27 @@ html[data-view='text'] #root {
   top: 40px;
   right: 40px;
   z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.t-3d {
+  min-height: 42px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.t-3d:hover {
+  border-color: #fff;
 }
 .t-lang {
   display: flex;
@@ -338,6 +359,10 @@ html[data-view='text'] #root {
   align-items: start;
   padding: 36px 0;
 }
+.t-entry--plain {
+  grid-template-columns: 1fr;
+  padding-left: 276px; /* line up with entries that have a logo */
+}
 .t-entry + .t-entry {
   border-top: 1px solid var(--line);
 }
@@ -361,12 +386,6 @@ html[data-view='text'] #root {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.t-initial {
-  font-family: var(--serif);
-  font-size: 110px;
-  line-height: 1;
-  color: #000;
 }
 .t-entry-body h3 {
   margin: 0;
@@ -518,6 +537,7 @@ html[data-view='text'] #root {
 @media (prefers-reduced-motion: reduce) {
   .t-button,
   .t-button svg,
+  .t-3d,
   .t-nav a {
     transition: none;
   }
@@ -604,10 +624,7 @@ html[data-view='text'] #root {
     width: 120px;
     margin: 0;
   }
-  .t-initial {
-    font-size: 72px;
-  }
-  .t-tile {
+    .t-tile {
     border-radius: 20px;
   }
   .t-dl > div {

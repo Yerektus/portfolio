@@ -14,7 +14,7 @@
 | `public/sounds/key.mp3` | BMacZero (Freesound #160678) | CC0 | https://freesound.org/people/BMacZero/sounds/160678/ | normalised |
 | `public/sounds/click.mp3`, `hover.mp3` | Kenney — Interface Sounds | CC0 | https://kenney.nl/assets/interface-sounds | converted to MP3 |
 | `public/img/portrait.jpg`, `portrait.png` | Yerdos Yerentalov (own photo, LinkedIn) | © owner | own LinkedIn profile | cropped; `.png` is the 1-bit version for the 3D view |
-| `public/img/logo-*-color.png`, `logo-*.png` | Terricon Valley, Impact Admissions, Enactus Kazakhstan, KBTU | trademarks of their owners | LinkedIn company pages | 1-bit; shown only to illustrate my own experience |
+| `public/img/logo-*-color.png`, `logo-*.png` | Terricon Valley, Impact Admissions, Enactus Kazakhstan, KBTU | trademarks of their owners | LinkedIn company pages; KBTU colour logo from https://kbtu.edu.kz/images/logo_blue.png | colour versions for the text site (KBTU mark cropped to a square), 1-bit versions for the 3D view; shown only to illustrate my own experience |
 | npm packages (React, three.js, @react-three/fiber, @react-three/drei, Vite) | their authors | MIT | npm | — |
 
 Original code and drawings (icons, startup picture, CRT warp map) — MIT, see `LICENSE`.

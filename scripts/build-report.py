@@ -3,7 +3,7 @@
 
   python3 scripts/build-report.py            -> submission/01_Report.pdf
   python3 scripts/build-report.py --evidence -> submission/03_AI_Evidence.pdf
-                                                (docs/05 + docs/ai/*.md)
+                                                (docs/05 + docs/ai/*.md + submission/ai-dialogue.md)
 
 Markdown support is intentionally small: headings, paragraphs, lists, tables,
 fenced code, ```mermaid blocks / .mmd includes, **bold**, *italic*, `code`, links.
@@ -55,6 +55,18 @@ def md_to_html(md: str) -> str:
             out.append(f'<h{n}>{inline(m.group(2))}</h{n}>')
             i += 1
             continue
+        if line.strip() == '---':
+            out.append('<hr/>')
+            i += 1
+            continue
+        if line.startswith('>'):
+            quote = []
+            while i < len(lines) and lines[i].startswith('>'):
+                quote.append(lines[i][1:].strip())
+                i += 1
+            paras = ' '.join(q if q else '\n\n' for q in quote).split('\n\n')
+            out.append('<blockquote>' + ''.join(f'<p>{inline(x.strip())}</p>' for x in paras if x.strip()) + '</blockquote>')
+            continue
         if line.startswith('|'):
             rows = []
             while i < len(lines) and lines[i].startswith('|'):
@@ -92,6 +104,8 @@ def md_to_html(md: str) -> str:
 
 
 CSS = """
+hr { border: 0; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #ccc; color: #333; }
 @page { size: A4; margin: 16mm 14mm; }
 body { font: 10.5pt/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #111; }
 h1 { font-size: 20pt; margin: 0 0 8pt; page-break-before: always; border-bottom: 2px solid #000; padding-bottom: 4pt; }
@@ -139,6 +153,9 @@ if __name__ == '__main__':
              'Repository: https://github.com/Yerektus/portfolio', 'Tool: Claude Code (Anthropic), model Claude Opus 5.5']
     if '--evidence' in sys.argv:
         files = [ROOT / 'docs/05-ai-workflow.md'] + sorted((ROOT / 'docs/ai').glob('*.md'))
+        dialogue = OUT / 'ai-dialogue.md'  # appendix, kept out of git
+        if dialogue.exists():
+            files.append(dialogue)
         build('AI Evidence', files, OUT / '03_AI_Evidence.pdf', cover)
     else:
         files = sorted((ROOT / 'docs').glob('0[1-6]-*.md'))
